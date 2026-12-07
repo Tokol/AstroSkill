@@ -1,0 +1,178 @@
+/* Printed Vedic birth report. A4, serious editorial typography. */
+:root{
+  --ink:#1f2733; --text:#2f3640; --muted:#5d6573; --gold:#a8862f; --gold-soft:#efe3c2; --line:#ddd4c0;
+  --paper:#ffffff; --panel:#f7f3ea; --navy:#26324a;
+  --display:'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --body:'Source Serif 4', Georgia, serif;
+  --label:'Inter', 'Helvetica Neue', Arial, sans-serif;
+}
+@page{ size:A4; margin:16mm 15mm 18mm; }
+*{ box-sizing:border-box; }
+html{ -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+body{ margin:0 auto; max-width:190mm; background:var(--paper); color:var(--text); font:400 10.4pt/1.58 var(--body); }
+@media screen{ body{ padding:14mm 12mm; } }
+h1,h2,h3,h4{ font-family:var(--display); color:var(--ink); font-weight:600; line-height:1.15; margin:0 0 .4em; }
+h1{ font-size:40pt; letter-spacing:-.01em; }
+h2{ font-size:24pt; }
+h3{ font-size:15pt; }
+h4{ font-size:12.5pt; }
+h1 em,h2 em,h3 em{ font-style:italic; font-weight:500; color:var(--gold); }
+p{ margin:0 0 .65em; }
+strong{ font-weight:600; color:var(--ink); }
+.kicker,.section-kicker,.micro-label,.eyebrow,.card-label,.panel-label,.fig-title,dt,.house-band,th{
+  font-family:var(--label); font-weight:500; font-size:7.4pt; letter-spacing:.14em; text-transform:uppercase; color:var(--gold);
+}
+.muted{ color:var(--muted); }
+.fine{ font-size:8.6pt; color:var(--muted); }
+.caption{ font-family:var(--label); font-size:7.6pt; color:var(--muted); text-align:center; margin-top:4px; }
+
+/* ---------- cover ---------- */
+.cover{ min-height:255mm; display:flex; flex-direction:column; border:1px solid var(--line); outline:4px double var(--gold-soft); outline-offset:-10px; padding:16mm 14mm; break-after:page; }
+.cover-mark{ font-size:22pt; color:var(--gold); }
+.cover h1{ margin:4mm 0 2mm; }
+.cover-sub{ font-family:var(--display); font-style:italic; font-size:15pt; color:var(--muted); margin-bottom:8mm; }
+.cover-grid{ display:grid; grid-template-columns:auto 1fr; gap:10mm; align-items:center; }
+.birth-data{ display:grid; grid-template-columns:auto 1fr; gap:3.2mm 6mm; margin:0; }
+.birth-data dd{ margin:0; font-size:10.5pt; color:var(--ink); }
+.key-cards{ margin-top:auto; padding-top:10mm; display:grid; grid-template-columns:repeat(4,1fr); gap:4mm; }
+.key-cards div{ border-top:2px solid var(--gold); padding-top:3mm; }
+.key-cards span{ display:block; font-family:var(--label); font-size:7pt; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); }
+.key-cards strong{ display:block; font-family:var(--display); font-size:17pt; }
+.key-cards small{ font-size:8.4pt; color:var(--muted); }
+.kundali{ display:block; }
+
+/* ---------- chapters ---------- */
+.chapter{ break-before:page; }
+.chapter-head{ border-bottom:1px solid var(--line); padding-bottom:4mm; margin-bottom:6mm; }
+.lede{ color:var(--muted); font-size:10pt; margin:2mm 0 0; }
+table.planets{ width:100%; border-collapse:collapse; font-size:9.2pt; margin-bottom:7mm; }
+table.planets th, table.planets td{ text-align:left; padding:2.1mm 2mm; border-bottom:1px solid var(--line); }
+table.planets thead th{ color:var(--muted); border-bottom:1.5px solid var(--ink); }
+table.planets tbody th{ font-family:var(--body); font-size:9.6pt; letter-spacing:0; text-transform:none; color:var(--ink); font-weight:600; }
+table.planets tr.current{ background:var(--gold-soft); }
+table.compact{ width:60%; }
+.dot{ display:inline-block; width:7px; height:7px; border-radius:50%; margin-right:6px; vertical-align:middle; }
+.infographics{ display:flex; gap:6mm; justify-content:space-between; margin-bottom:7mm; flex-wrap:wrap; }
+.contents{ break-before:page; }
+.contents ol{ list-style:none; padding:0; margin:3mm 0 0; display:grid; grid-template-columns:1fr 1fr; gap:3mm 8mm; }
+.contents li{ display:flex; gap:3mm; break-inside:avoid; }
+.contents .n{ font-family:var(--display); font-size:17pt; color:var(--gold); line-height:1; min-width:9mm; }
+.contents strong,.contents em,.contents small{ display:block; }
+.contents strong{ font-family:var(--display); font-size:12.5pt; }
+.contents em{ font-size:9.2pt; color:var(--text); }
+.contents small{ font-family:var(--label); font-size:7.4pt; color:var(--muted); }
+
+/* ---------- house chapters ---------- */
+.house-band{ display:flex; align-items:center; gap:4mm; border-bottom:1px solid var(--ink); padding-bottom:2mm; margin-bottom:5mm; color:var(--ink); }
+.house-band .house-no{ font-family:var(--display); font-size:22pt; letter-spacing:0; color:var(--gold); }
+.band-sign{ margin-left:auto; color:var(--muted); }
+.house-top{ display:grid; grid-template-columns:1fr 62mm; gap:8mm; align-items:start; margin-bottom:6mm; }
+.house-hero h1{ font-size:30pt; margin:2mm 0 3mm; }
+.hero-description{ font-family:var(--display); font-style:italic; font-size:13.5pt; color:var(--muted); }
+.placement-chips{ display:flex; flex-wrap:wrap; gap:2mm; margin-top:3mm; }
+.placement-chips span,.chip{ font-family:var(--label); font-size:7.8pt; border:1px solid var(--line); border-radius:20px; padding:1mm 3mm; color:var(--ink); background:#fff; display:inline-block; margin:0 1.5mm 1.5mm 0; }
+.house-figure{ background:var(--panel); border:1px solid var(--line); padding:4mm; }
+.house-figure .kundali{ margin:0 auto 3mm; }
+.facts{ display:grid; grid-template-columns:auto 1fr; gap:1.4mm 3mm; margin:0; font-size:8.6pt; }
+.facts dt{ font-size:6.6pt; padding-top:.6mm; }
+.facts dd{ margin:0; color:var(--ink); }
+.fig-key{ font-family:var(--label); font-size:7pt; color:var(--muted); margin:3mm 0 0; }
+.fig-key i{ display:inline-block; width:10px; height:10px; vertical-align:-1px; margin:0 2px 0 6px; }
+.k-fill{ background:#efe3c2; } .k-ring{ border:1.5px dashed var(--gold); }
+
+.house-body section{ margin-bottom:6mm; }
+.house-body h2{ font-size:20pt; margin-top:2mm; }
+.section-kicker{ margin-bottom:1.5mm; }
+.reader-introduction{ font-family:var(--display); font-size:13pt; font-style:italic; color:var(--ink); }
+.personality-definition{ font-size:10.6pt; }
+.relationship-insights{ display:grid; gap:4mm; margin:4mm 0; }
+.balance-card,.central-tension,.relationship-depth article,.timing-connections article,.timing-turn,.timing-reflection,.insight-expressions > *,.period-lens,.mirror-grid > *{
+  break-inside:avoid; }
+h2,h3,h4,.section-kicker,.panel-label,.kicker,.open-block-title{ break-after:avoid; }
+p{ orphans:3; widows:3; }
+.relationship-insight{ border-left:2px solid var(--gold); padding:1mm 0 1mm 5mm; }
+.relationship-insight h3{ font-size:14pt; }
+.insight-expressions{ display:grid; grid-template-columns:1fr 1fr; gap:4mm; margin-top:2mm; }
+.insight-expressions > *{ background:var(--panel); padding:3mm 4mm; font-size:9.6pt; }
+.insight-expressions h4{ font-family:var(--label); font-size:7.2pt; letter-spacing:.12em; text-transform:uppercase; color:var(--gold); margin-bottom:1mm; font-weight:500; }
+.insight-expressions > div > strong:first-child,.insight-expressions strong:first-child{ font-family:var(--label); font-size:7.2pt; letter-spacing:.12em; text-transform:uppercase; color:var(--gold); display:block; margin-bottom:1mm; }
+.central-tension{ background:var(--navy); color:#eef0f4; padding:5mm 6mm; margin:5mm 0; }
+.central-tension h3{ color:#fff; }
+.central-tension .section-kicker{ color:#d8c48f; }
+.chapter-connection{ border:1px solid var(--line); padding:4mm 5mm; margin:4mm 0; }
+.open-block{ border-top:1px solid var(--line); padding-top:4mm; margin:5mm 0; }
+.open-block-title{ font-style:italic; font-weight:500; font-size:15pt; color:var(--gold); }
+.portrait-byline{ display:flex; gap:3mm; align-items:center; margin-bottom:2mm; }
+.character-initial{ color:var(--gold); font-size:16pt; }
+.portrait-role{ font-family:var(--display); font-size:13pt; font-weight:600; color:var(--ink); margin:0; }
+.portrait-label{ font-size:8.8pt; color:var(--muted); margin:0; }
+.character-story p,.story-text p{ text-align:justify; hyphens:auto; }
+.dropcap::first-letter{ font-family:var(--display); float:left; font-size:34pt; line-height:.9; padding:1mm 2mm 0 0; color:var(--gold); }
+.portrait-mirror{ background:var(--panel); padding:4mm 5mm; margin-top:3mm; }
+.mirror-grid{ display:grid; grid-template-columns:1fr 1fr; gap:4mm; margin:2mm 0; }
+.mirror-grid > div > span:first-child,.mirror-shift > span:first-child{ display:block; font-family:var(--label); font-weight:500; font-size:7.2pt; letter-spacing:.14em; text-transform:uppercase; color:var(--gold); margin-bottom:1mm; }
+.mirror-shift{ border-top:1px solid var(--line); padding-top:2mm; }
+.portrait-reflection{ font-family:var(--display); font-style:italic; font-size:13pt; color:var(--ink); margin-top:3mm; }
+.relationship-depth .attraction-readings{ display:grid; grid-template-columns:1fr 1fr; gap:4mm; }
+.relationship-depth article{ background:var(--panel); padding:4mm; }
+.depth-introduction{ color:var(--muted); }
+.balance-grid{ display:grid; grid-template-columns:1fr 1fr; gap:4mm; }
+.balance-card{ border:1px solid var(--line); padding:4mm 5mm; }
+.balance-card ul{ padding-left:4mm; margin:2mm 0 0; }
+.light-card{ border-top:3px solid var(--gold); }
+.shadow-card{ border-top:3px solid var(--navy); }
+.balance-symbol,.timeline-icon{ display:none; }
+.timeline-section .section-intro{ color:var(--muted); }
+.timeline-panel{ border-left:2px solid var(--navy); padding:1mm 0 1mm 5mm; margin:4mm 0; }
+.panel-label{ color:var(--navy); margin-bottom:1mm; }
+.period-lens > span:first-child,.reflection-prompt > span:first-child,.period-lens .micro-label{ display:block; font-family:var(--label); font-weight:500; font-size:7.2pt; letter-spacing:.14em; text-transform:uppercase; color:var(--gold); font-style:normal; margin-bottom:1mm; }
+.period-dates{ font-family:var(--label); font-size:8pt; color:var(--ink); margin-bottom:1mm; }
+.period-lens{ background:var(--panel); padding:2.5mm 4mm; margin:3mm 0; font-size:9pt; }
+.reflection-prompt{ font-style:italic; border-top:1px dotted var(--line); padding-top:2mm; margin-top:2mm; }
+.timing-context,#timing-context{ font-size:8.6pt; color:var(--muted); }
+.table-scroll table{ width:100%; border-collapse:collapse; font-size:8.8pt; }
+.table-scroll th,.table-scroll td{ text-align:left; border-bottom:1px solid var(--line); padding:1.5mm; }
+.pullquote blockquote{ font-family:var(--display); font-style:italic; font-size:14pt; color:var(--ink); border-left:2px solid var(--gold); margin:4mm 0; padding-left:5mm; }
+
+/* ---------- dasha ---------- */
+.figure{ border:1px solid var(--line); background:#fff; padding:3mm 4mm; margin-bottom:5mm; break-inside:avoid; }
+.fig-title{ margin-bottom:1mm; }
+.timing-print{ margin-top:6mm; }
+.timing-print > .section-kicker, .timing-print > h2, .timing-print > .section-intro{ display:none; }
+.timing-period-header{ display:grid; grid-template-columns:1fr 1fr; gap:4mm; margin-bottom:3mm; }
+.timing-period-header > div{ background:var(--navy); color:#eef0f4; padding:4mm 5mm; }
+.timing-period-header h3{ color:#fff; font-size:20pt; margin:1mm 0; }
+.timing-period-header .micro-label{ color:#d8c48f; }
+.timing-period-header p{ margin:0; font-size:9pt; }
+.timing-date-note{ font-size:8.6pt; color:var(--muted); }
+.timing-chapter-list{ display:grid; grid-template-columns:repeat(5,1fr); gap:2mm; margin:2mm 0 5mm; }
+.timing-chapter{ border:1px solid var(--line); padding:2mm; font-size:8.2pt; display:flex; flex-direction:column; gap:.5mm; }
+.timing-chapter.selected{ border-color:var(--gold); background:var(--gold-soft); }
+.timing-chapter strong{ font-family:var(--display); font-size:11pt; }
+.timing-reading{ border-left:2px solid var(--gold); padding-left:5mm; margin:4mm 0; }
+.timing-expressions{ display:grid; grid-template-columns:1fr 1fr; gap:4mm; margin:3mm 0; }
+.timing-expressions > div{ background:var(--panel); padding:3mm 4mm; }
+.timing-themes > div{ margin-top:2mm; }
+.timing-connections article{ border-top:1px solid var(--line); padding-top:2mm; }
+.timing-reflection,.timing-turn{ background:var(--panel); padding:4mm 5mm; margin:4mm 0; }
+
+/* ---------- Saturn ---------- */
+.saturn-card{ border:1px solid var(--line); padding:5mm 6mm; margin-bottom:6mm; }
+.saturn-head,.phase,.timing-expressions,.saturn-card .timing-reflection{ break-inside:avoid; }
+.saturn-head{ display:flex; justify-content:space-between; gap:6mm; align-items:flex-start; }
+.saturn-status{ font-family:var(--label); font-size:8.4pt; white-space:nowrap; color:var(--muted); }
+.status{ font-weight:600; padding:.8mm 2.5mm; border-radius:12px; }
+.status.now{ background:#b03a2e; color:#fff; }
+.status.soon{ background:var(--gold-soft); color:var(--ink); }
+.legend{ display:flex; gap:5mm; font-family:var(--label); font-size:7.6pt; color:var(--muted); margin:1mm 0 4mm; }
+.legend i{ display:inline-block; width:10px; height:10px; margin-right:4px; vertical-align:-1px; border:1px solid var(--line); }
+.phase-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:3mm; }
+.phase{ background:var(--panel); padding:3mm 4mm; font-size:9.2pt; }
+.phase.active{ outline:1.5px solid #b03a2e; }
+.phase .dates{ font-family:var(--label); font-size:8pt; color:var(--ink); }
+.focus-area{ font-family:var(--label); font-size:8pt; color:var(--muted); border-top:1px solid var(--line); padding-top:2mm; margin-top:2mm; }
+.phase em,.saturn-card em{ font-style:italic; color:var(--ink); }
+.dates-line{ margin-top:2mm; }
+.phase .note{ font-size:8.2pt; color:var(--muted); font-style:italic; }
+
+.report-end{ break-before:avoid; border-top:1px solid var(--line); margin-top:10mm; padding-top:4mm; font-size:8.4pt; color:var(--muted); }

@@ -1,0 +1,6 @@
+node_modules/
+*.tar.gz
+antara/
+sample-reports/
+dist/
+.DS_Store

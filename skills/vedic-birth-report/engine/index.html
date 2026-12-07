@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#254d40">
+  <meta name="description" content="Vedic symbolic readings for personality, values, courage, and home, calculated from birth details.">
+  <title>Personality and Sense of Self · Antara</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="timing.css">
+  <script src="vendor/astronomy.browser.min.js" defer></script>
+  <script src="astro.js" defer></script>
+  <script src="personality.js" defer></script>
+  <script src="insights.js" defer></script>
+  <script src="influence-conditions.js" defer></script>
+  <script src="synthesis.js" defer></script>
+  <script src="second-house.js" defer></script>
+  <script src="third-house.js" defer></script>
+  <script src="fourth-house.js" defer></script>
+  <script src="fifth-house.js" defer></script>
+  <script src="sixth-house.js" defer></script>
+  <script src="relationship-depth.js" defer></script>
+  <script src="seventh-house.js" defer></script>
+  <script src="eighth-house.js" defer></script>
+  <script src="ninth-house.js" defer></script>
+  <script src="tenth-house.js" defer></script>
+  <script src="eleventh-house.js" defer></script>
+  <script src="twelfth-house.js" defer></script>
+  <script src="illustrations.js" defer></script>
+  <script src="character.js" defer></script>
+  <script src="report-context.js" defer></script>
+  <script src="timing.js" defer></script>
+  <script src="timing-view.js" defer></script>
+  <script src="reading.js" defer></script>
+  <script src="app.js" defer></script>
+  <script src="birth-form.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to reading</a>
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="Antara home"><span class="brand-symbol">✳</span> antara<span class="brand-period">.</span></a>
+    <span class="brand-description">A little closer to yourself</span>
+    <nav aria-label="Main navigation"><a href="#story">Your reading</a><a href="#unfolding-chapters" id="timing-link" hidden>Your timing</a><button class="text-button chart-trigger">The chart behind it</button></nav>
+    <button class="print-button" id="print-report"><span aria-hidden="true">⤓</span> Save as PDF</button>
+  </header>
+
+  <div class="page-layout">
+    <aside class="sidebar">
+      <div class="sidebar-heading"><span class="tiny-star">✧</span> YOUR INNER WORLD</div>
+      <p class="sidebar-intro">Twelve houses.<br>Many sides of you.</p>
+      <nav class="house-nav" aria-label="Houses">
+        <button type="button" class="house active" data-report-house="1" aria-pressed="true" aria-current="page"><span>01</span><div>Personality & self<small>The first house</small></div><i aria-hidden="true">✦</i></button>
+        <button type="button" class="house" data-report-house="2" aria-pressed="false"><span>02</span><div>Values & security<small>The second house</small></div><i aria-hidden="true">✦</i></button>
+        <button type="button" class="house" data-report-house="3" aria-pressed="false"><span>03</span><div>Courage & expression<small>The third house</small></div><i aria-hidden="true">✦</i></button>
+        <button type="button" class="house" data-report-house="4" aria-pressed="false"><span>04</span><div>Home & belonging<small>The fourth house</small></div><i aria-hidden="true">✦</i></button>
+        <button type="button" class="house" data-report-house="5" aria-pressed="false"><span>05</span><div>Creativity & joy<small>The fifth house</small></div><i aria-hidden="true">✦</i></button>
+        <button type="button" class="house" data-report-house="6" aria-pressed="false"><span>06</span><div>Daily life & wellbeing<small>The sixth house</small></div><i aria-hidden="true">✦</i></button>
+        <button type="button" class="house" data-report-house="7" aria-pressed="false"><span>07</span><div>Partnership & reciprocity<small>The seventh house</small></div><i aria-hidden="true">✦</i></button>
+        <button type="button" class="house" data-report-house="8" aria-pressed="false"><span>08</span><div>Change & vulnerability<small>The eighth house</small></div><i aria-hidden="true">✦</i></button>
+        <button type="button" class="house" data-report-house="9" aria-pressed="false"><span>09</span><div>Meaning & direction<small>The ninth house</small></div><i aria-hidden="true">✦</i></button>
+        <button type="button" class="house" data-report-house="10" aria-pressed="false"><span>10</span><div>Work & contribution<small>The tenth house</small></div><i aria-hidden="true">✦</i></button>
+        <button type="button" class="house" data-report-house="11" aria-pressed="false"><span>11</span><div>Community & hopes<small>The eleventh house</small></div><i aria-hidden="true">✦</i></button>
+        <button type="button" class="house" data-report-house="12" aria-pressed="false"><span>12</span><div>Rest & release<small>The twelfth house</small></div><i aria-hidden="true">✦</i></button>
+      </nav>
+      <p class="coming-note">All twelve chapters are ready.<br>Explore each side of your chart.</p>
+      <div class="sidebar-note"><span aria-hidden="true">☼</span><p>A chart is a starting point.<br><strong>You write the story.</strong></p></div>
+    </aside>
+
+    <main id="main">
+      <section class="birth-section" aria-labelledby="birth-heading">
+        <div class="birth-heading-row"><div><div class="section-kicker">YOUR CHART. YOUR STARTING POINT.</div><h2 id="birth-heading">Begin with your birth details.</h2></div><span aria-hidden="true" class="birth-sun">☉</span></div>
+        <p class="section-intro">Enter the time as it appeared on the local clock at your birthplace. We’ll calculate all twelve houses. Explore all twelve readings and the dated chapters of your Vimshottari periods.</p>
+        <form id="birth-form">
+          <div class="field reader-name-field"><label for="reader-name">Your name <span>(optional)</span></label><input id="reader-name" name="readerName" autocomplete="name" maxlength="80" placeholder="How would you like to be addressed?" aria-describedby="reader-name-help"><small id="reader-name-help" class="form-help">Used to address you in the reading. Your name stays in this browser and isn’t saved by this page.</small></div>
+          <div class="birth-fields"><div class="field"><label for="birth-date">Date of birth</label><input id="birth-date" name="date" type="date" min="1900-01-01" required></div><div class="field"><label for="birth-time">Time of birth <span>(local)</span></label><input id="birth-time" name="time" type="time" required></div><div class="field"><label for="time-accuracy">How certain is the time?</label><select id="time-accuracy" name="accuracy"><option value="exact">Exact / recorded</option><option value="15">Approximate · ±15 minutes</option><option value="60">Approximate · ±1 hour</option></select></div></div>
+          <div class="field birthplace-field"><label for="birthplace">Birthplace</label><div class="place-search"><input id="birthplace" type="search" autocomplete="off" placeholder="City or town, e.g. Kathmandu, Nepal" minlength="2" aria-describedby="place-help"><button type="button" id="search-place" class="outlined-button">Find birthplace</button></div><small id="place-help">Choose a matching place below. Only your search text is sent to Open-Meteo; your date and time stay in this browser.</small><div id="place-status" role="status"></div><div id="place-results" class="place-results" role="group" aria-label="Matching birthplaces"></div><div id="selected-place" class="selected-place" hidden></div></div>
+          <details class="manual-location"><summary>Can’t find your birthplace? Enter coordinates and time zone.</summary><div class="manual-fields"><div class="field"><label for="manual-name">Place name</label><input id="manual-name" placeholder="Your birthplace"></div><div class="field"><label for="manual-lat">Latitude</label><input id="manual-lat" type="number" step="any" placeholder="27.7172"></div><div class="field"><label for="manual-lon">Longitude</label><input id="manual-lon" type="number" step="any" placeholder="85.3240"></div><div class="field"><label for="manual-zone">IANA time zone</label><input id="manual-zone" placeholder="Asia/Kathmandu" autocapitalize="none" spellcheck="false"></div></div><button type="button" class="outlined-button" id="use-manual">Use these coordinates</button><p class="form-help">Use east/north as positive, west/south as negative. Choose the zone for the birthplace, not your current location.</p></details>
+          <div id="dst-field" class="field dst-field" hidden><label for="dst-choice">This local time occurred twice when clocks changed. Which occurrence?</label><select id="dst-choice"><option value="">Choose an occurrence</option></select></div>
+          <div id="form-error" class="form-error" role="alert" tabindex="-1" hidden></div>
+          <div class="birth-actions"><button type="submit" id="generate-reading" class="solid-button">Create my reading</button><button type="button" id="example-reading" class="outlined-button">Explore an example</button><span>Lahiri approximation · whole-sign houses · mean Rahu & Ketu</span></div>
+          <p id="chart-status" class="form-help" role="status">The example below will be replaced by your calculated reading.</p>
+        </form>
+      </section>
+      <nav class="report-switcher" aria-label="Choose a house report"><button type="button" class="active" data-report-house="1" aria-pressed="true">Personality & self</button><button type="button" data-report-house="2" aria-pressed="false">Values & security</button><button type="button" data-report-house="3" aria-pressed="false">Courage & expression</button><button type="button" data-report-house="4" aria-pressed="false">Home & belonging</button><button type="button" data-report-house="5" aria-pressed="false">Creativity & joy</button><button type="button" data-report-house="6" aria-pressed="false">Daily life & wellbeing</button><button type="button" data-report-house="7" aria-pressed="false">Partnership & reciprocity</button><button type="button" data-report-house="8" aria-pressed="false">Change & vulnerability</button><button type="button" data-report-house="9" aria-pressed="false">Meaning & direction</button><button type="button" data-report-house="10" aria-pressed="false">Work & contribution</button><button type="button" data-report-house="11" aria-pressed="false">Community & hopes</button><button type="button" data-report-house="12" aria-pressed="false">Rest & release</button></nav>
+      <div id="reading-start" class="reading-topline" tabindex="-1"><span>YOUR READING <span class="slash">/</span> THE FIRST HOUSE</span><span class="sample-badge">Illustrative reading</span></div>
+      <section class="hero" aria-labelledby="report-title">
+        <div class="hero-copy"><div class="eyebrow"><span class="small-line"></span> HOUSE OF THE SELF</div><h1 id="report-title">Personality and<br><em>Sense of Self</em></h1><p class="hero-description">The way you meet the world.<br>And the person you’re learning to become.</p><div class="placement-chips"><span>Leo ascendant</span><span>Sun in the 5th house</span></div></div>
+        <div class="hero-art" aria-hidden="true">
+          <svg viewBox="0 0 420 350" fill="none"><defs><radialGradient id="halo"><stop stop-color="#e7ca84" stop-opacity=".38"/><stop offset="1" stop-color="#f4f5ec" stop-opacity="0"/></radialGradient><linearGradient id="sun" x2="1" y2="1"><stop stop-color="#f0dca6"/><stop offset="1" stop-color="#c69b49"/></linearGradient></defs><circle cx="210" cy="172" r="168" fill="url(#halo)"/><g stroke="#b5bea5" stroke-width=".7"><circle cx="210" cy="172" r="143"/><circle cx="210" cy="172" r="121" stroke-dasharray="2 6"/><ellipse cx="210" cy="172" rx="181" ry="67" transform="rotate(-32 210 172)"/><path d="M210 17v26m0 258v26M55 172H29m362 0h-26M100 62l18 18m184 184 18 18M100 282l18-18M302 80l18-18"/></g><circle cx="210" cy="172" r="64" stroke="#cba556" stroke-width=".8"/><circle cx="210" cy="172" r="53" fill="url(#sun)"/><g stroke="#c3a368"><path d="M210 91v12m0 138v12M129 172h12m138 0h12M153 115l9 9m96 96 9 9m-114 0 9-9m96-96 9-9"/><path d="M178 154q13-8 24 0m16 0q13-8 24 0m-34 2-5 29h12m-25 10q20 16 40-1" stroke-linecap="round"/></g><circle cx="80" cy="228" r="8" fill="#254d40"/><circle cx="330" cy="94" r="4" fill="#c5a063"/><g fill="#65806a"><path d="m319 237 3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/><path d="m98 99 2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/></g><text x="210" y="337" text-anchor="middle" fill="#71806a" font-family="Georgia,serif" font-style="italic" font-size="15">As within, so you become.</text></svg>
+        </div>
+      </section>
+      <div class="example-note"><span aria-hidden="true">✧</span><p><strong>A sample, not your personal chart.</strong> This reading explores one example placement. No birth details have been entered, and no chart has been calculated.</p></div>
+      <nav class="section-nav" aria-label="Reading sections"><a href="#story" class="selected">Your insights</a><a href="#balance">Light & shadow</a><a href="#timeline">Past, present & future</a></nav>
+      <section id="calculated-chart" class="calculated-chart" hidden aria-labelledby="chart-section-title"><div class="section-heading"><div><div class="section-kicker">THE PLACEMENTS BEHIND YOUR READING</div><h2 id="chart-section-title">Your chart at a glance.</h2></div><button class="outlined-button chart-trigger" type="button">View 12 houses</button></div><details><summary>View planetary positions, including Rahu and Ketu</summary><div class="table-scroll"><table id="planet-table"></table></div></details><p class="form-help">The full chart is calculated. The written report currently focuses on the first house.</p></section>
+
+      <section id="story" class="story-section section-anchor">
+        <div class="section-kicker">THE THREAD THAT RUNS THROUGH YOU</div>
+        <h2>The storyteller and the applause</h2>
+        <div id="personality-overview" class="personality-overview" aria-label="Personality overview"></div>
+        <div id="central-tension" class="central-tension"></div>
+        <details id="optional-illustration" class="optional-illustration"><summary>Read an optional illustration of one theme</summary><article id="character-portrait" class="character-portrait" aria-label="An optional fictional illustration and reflections"></article></details>
+        <details class="chart-interpretation" id="chart-interpretation"><summary>Explore the chart connections behind the portrait</summary>
+        <div id="relationship-summary" class="relationship-summary" aria-label="Chart relationships used in this reading" hidden></div>
+        <div class="story-layout"><div class="story-text"><p class="dropcap">Imagine a young storyteller in a sunlit courtyard. At first, they tell stories for the sheer delight of it: a character comes alive, a room grows quiet, someone laughs. Then, one evening, the audience applauds. Something shifts.</p><p>The next time, they watch the faces more closely. <em>Was that part good? Did they like me?</em> Slowly, the joy of telling becomes tangled with the need to be appreciated.</p><p>In this symbolic reading, the Sun carries the first house’s question—<strong>“Who am I?”</strong>—into the fifth house’s world of creativity and expression. Making, teaching, playing, or sharing an idea may become a way of discovering yourself.</p><p>The invitation is to keep the warmth of being seen without handing the audience the pen to your identity.</p></div><aside class="pullquote"><span aria-hidden="true">“</span><blockquote>You are allowed to create something meaningful before anyone calls it remarkable.</blockquote><div class="quote-rule"></div><p>Something to return to</p></aside></div>
+        <details class="evidence"><summary><span aria-hidden="true">☉</span> Why this interpretation?<span class="detail-plus" aria-hidden="true">+</span></summary><div><p><strong>Example basis:</strong> Leo ascendant; its lord, the Sun, placed in the fifth house. The story connects identity and self-expression within a Vedic symbolic framework.</p><p>This is a partial interpretation. The Sun’s sign, degree, conjunctions, relevant aspects, and the rest of the chart have not been supplied. They could change the emphasis substantially. No strength score or timing prediction is being inferred.</p></div></details>
+        </details>
+      </section>
+
+      <section id="balance" class="balance-section section-anchor"><div class="section-heading"><div><div class="section-kicker">TWO EXPRESSIONS OF THE SAME ENERGY</div><h2>Your light. Your learning edges.</h2></div><span class="balance-symbol" aria-hidden="true">☯</span></div><p class="section-intro">A strength can become a struggle when it has to prove your worth.</p>
+        <div class="balance-grid"><article class="balance-card light-card"><div class="card-label"><span aria-hidden="true">☼</span> WHEN IT SUPPORTS YOU</div><h3>A warmth that brings<br>ideas to life.</h3><p>You may discover confidence through making something your own—and helping others do the same.</p><ul><li><strong>Creative courage</strong><span>You give an unfinished idea a chance to exist.</span></li><li><strong>Generous leadership</strong><span>You make space for other people to shine.</span></li><li><strong>A personal point of view</strong><span>You contribute something that feels sincere, rather than merely impressive.</span></li></ul></article><article class="balance-card shadow-card"><div class="card-label"><span aria-hidden="true">◐</span> WHEN IT ASKS FOR ATTENTION</div><h3>When being seen<br>becomes being worthy.</h3><p>If recognition carries too much weight, expression can start to feel like an audition.</p><ul><li><strong>Criticism feels personal</strong><span>A suggestion about your work can sound like a verdict about you.</span></li><li><strong>Perfection delays participation</strong><span>You hold back because an ordinary result feels exposing.</span></li><li><strong>Approval becomes the compass</strong><span>You choose what earns praise over what holds your interest.</span></li></ul></article></div><p class="gentle-note">Notice what resonates. These are patterns to explore, not fixed descriptions of your character.</p>
+      </section>
+
+      <section id="timeline" class="timeline-section section-anchor"><div class="section-kicker">YOUR STORY IS STILL UNFOLDING</div><h2>Where you’ve been.<br><em>Where you could grow.</em></h2><p class="section-intro">Three perspectives on one theme. Your experience decides what fits.</p><p id="timing-context" class="timing-context" hidden></p><div class="timeline-tabs" role="tablist" aria-label="Life perspectives"><button id="tab-past" role="tab" aria-selected="true" aria-controls="panel-past" tabindex="0">Past <span>What you may have learned</span></button><button id="tab-present" role="tab" aria-selected="false" aria-controls="panel-present" tabindex="-1">Present <span>What you might notice</span></button><button id="tab-future" role="tab" aria-selected="false" aria-controls="panel-future" tabindex="-1">Future <span>What you can shape</span></button></div>
+        <article class="timeline-panel" id="panel-past" role="tabpanel" aria-labelledby="tab-past"><div class="timeline-icon" aria-hidden="true">◔</div><div><span class="micro-label">A POSSIBLE EARLY THREAD</span><h3>“I’m valued when I do something well.”</h3><p>Perhaps praise arrived most clearly when you performed, achieved, or entertained. If so, being impressive may have become a familiar way to seek connection. Or perhaps encouragement gave you freedom to experiment without earning your place. The placement alone cannot tell us which history is yours.</p><div class="reflection-prompt"><span>LOOK BACK GENTLY</span>When did you feel appreciated simply for being yourself?</div></div></article>
+        <article class="timeline-panel" id="panel-present" role="tabpanel" aria-labelledby="tab-present" hidden><div class="timeline-icon" aria-hidden="true">◑</div><div><span class="micro-label">AN EVERYDAY MOMENT TO NOTICE</span><h3>A quiet room doesn’t have to mean rejection.</h3><p>You share an idea in a meeting and nobody responds immediately. If approval feels tied to identity, that silence might trigger a rush to explain, defend, or withdraw. But people may simply be thinking. Try separating the event—“no one replied yet”—from the meaning you gave it—“my idea has no value.”</p><div class="reflection-prompt"><span>NOTICE TODAY</span>What happened, and what did I assume it meant about me?</div></div></article>
+        <article class="timeline-panel" id="panel-future" role="tabpanel" aria-labelledby="tab-future" hidden><div class="timeline-icon" aria-hidden="true">◕</div><div><span class="micro-label">POSSIBLE PATHS, NOT A FORECAST</span><h3>Let your own interest become a steadier compass.</h3><p>If recognition remains the only measure, even work you love could become exhausting. If you practise making things for their meaning, accepting useful feedback, and sharing the spotlight, confidence may become less dependent on the room’s response. Neither path is promised by a chart; these are choices you can explore.</p><div class="reflection-prompt"><span>LOOK AHEAD WITH AGENCY</span>What would I try if I didn’t need it to prove anything?</div></div></article>
+      </section>
+
+
+      <section id="unfolding-chapters" class="unfolding-section section-anchor" aria-labelledby="unfolding-title" hidden></section>
+      <footer class="report-footer"><span class="footer-brand">antara.</span><p>A symbolic lens for self-reflection and wellbeing.<br>Astrology does not establish your past, diagnose your personality, or guarantee your future.<br>Positions: <a href="https://github.com/cosinekitty/astronomy" target="_blank" rel="noopener">Astronomy Engine</a> · <a href="vendor/ASTRONOMY-LICENSE.txt">MIT license</a>. Place search: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> / <a href="https://www.geonames.org/" target="_blank" rel="noopener">GeoNames</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>.</p><a href="#main">Back to the beginning</a></footer>
+    </main>
+  </div>
+
+  <dialog id="chart-dialog" aria-labelledby="chart-title"><div class="dialog-header"><div><div class="section-kicker">THE SYMBOLIC STARTING POINT</div><h2 id="chart-title">The example placement</h2></div><button id="close-chart" aria-label="Close chart">×</button></div><p>This twelve-house schematic highlights only the relationship used in this sample. It is not a calculated birth chart.</p><div class="chart-grid" aria-label="Twelve-house schematic"><div class="chart-house highlighted"><small>HOUSE 1</small><strong>Leo ascendant</strong><span>Identity & self</span></div><div class="chart-house"><small>HOUSE 2</small><span>Values</span></div><div class="chart-house"><small>HOUSE 3</small><span>Courage</span></div><div class="chart-house"><small>HOUSE 4</small><span>Belonging</span></div><div class="chart-house highlighted"><small>HOUSE 5</small><strong>☉ Sun</strong><span>Creative expression</span></div><div class="chart-house"><small>HOUSE 6</small><span>Habits</span></div><div class="chart-house"><small>HOUSE 7</small><span>Partnerships</span></div><div class="chart-house"><small>HOUSE 8</small><span>Change</span></div><div class="chart-house"><small>HOUSE 9</small><span>Meaning</span></div><div class="chart-house"><small>HOUSE 10</small><span>Contribution</span></div><div class="chart-house"><small>HOUSE 11</small><span>Community</span></div><div class="chart-house"><small>HOUSE 12</small><span>Release</span></div></div><p class="chart-caption">First-house lord Sun → fifth house. All other placements, including Rahu and Ketu, are unspecified.</p><button class="solid-button" id="return-reading">Return to the reading</button></dialog>
+</body>
+</html>

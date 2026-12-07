@@ -1,0 +1,50 @@
+.unfolding-section{padding:3.5rem 0;border-top:1px solid var(--line);margin-top:3rem;overflow-wrap:anywhere}
+.unfolding-section[hidden]{display:none}
+.unfolding-section>.section-kicker{font-size:.875rem}
+.unfolding-section h2{font-family:var(--serif);font-size:clamp(2.6rem,6vw,4rem);font-weight:400;line-height:1.08;margin:.8rem 0 1.2rem}
+.unfolding-section h3{font-family:var(--serif);font-size:1.9rem;font-weight:400;line-height:1.25;margin:0 0 1rem}
+.unfolding-section h4{font-size:1rem;line-height:1.5;margin:0 0 .6rem}
+.unfolding-section p{font-size:1rem;line-height:1.8;max-width:76ch}
+.unfolding-section .micro-label{font-size:.875rem;letter-spacing:.07em}
+.timing-origin,.timing-date-note{color:var(--muted)}
+.timing-date-form{margin:1.8rem 0}
+.timing-date-form label{display:block;font-weight:600;margin-bottom:.6rem}
+.timing-date-form label span{font-size:.875rem;font-weight:400}
+.timing-date-form>div{display:flex;gap:.8rem;flex-wrap:wrap}
+.timing-date-form input{font:inherit;color:var(--ink);border:1px solid #aebdae;background:white;padding:.65rem .8rem;border-radius:4px;max-width:100%;min-width:0}
+.timing-date-form .form-help{margin:.5rem 0 0;min-height:1.5em}
+.timing-period-header{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;padding:1.8rem;background:var(--green);color:white;border-radius:8px}
+.timing-period-header h3{font-size:2.1rem;margin:.5rem 0}
+.timing-period-header p{margin:0}
+.timing-period-header .micro-label{color:#e1eadc}
+.timing-date-note{font-size:.875rem!important;margin:.8rem 0 2rem}
+.timing-chapter-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.6rem;margin:1.2rem 0 2.5rem}
+.timing-chapter{background:transparent;border:1px solid var(--line);padding:.9rem;text-align:left;border-radius:5px;min-width:0;display:grid;gap:.45rem;font-size:.875rem}
+.timing-chapter strong{font-size:1rem}
+.timing-chapter:hover{background:#edf1e9}
+.timing-chapter.selected{background:#e5eedf;border-color:#58754a}
+.timing-reading{padding:1.8rem 0;border-block:1px solid var(--line)}
+.timing-reading>.micro-label{display:block;margin-bottom:.8rem}
+.timing-expressions{display:grid;grid-template-columns:1fr 1fr;gap:1.3rem;margin:1.5rem 0}
+.timing-expressions>div{padding:1.3rem;background:#edf2e8;border-radius:5px;min-width:0}
+.timing-expressions>div+div{background:#f3ece4}
+.timing-expressions p:last-child{margin-bottom:0}
+.timing-themes,.timing-connections,.timing-reflection{margin:2rem 0}
+.timing-themes>div{display:flex;flex-wrap:wrap;gap:.6rem}
+.timing-themes details{border:1px solid var(--line);padding:.6rem .8rem;border-radius:4px;max-width:100%}
+.timing-themes details p{font-size:.875rem;margin:.7rem 0 0}
+.unfolding-section summary{cursor:pointer;font-size:1rem}
+.timing-connections article{padding:1.2rem 0;border-bottom:1px solid var(--line)}
+.timing-connections article:last-child{border-bottom:0}
+.timing-connections article p{margin:0}
+.timing-scene,.timing-schedule,.timing-basis{padding:1.2rem;border:1px solid var(--line);border-radius:5px;margin:1rem 0}
+.timing-scene>p:first-of-type,.timing-basis>ul{margin-top:1rem}
+.timing-basis li{margin:.6rem 0;font-size:.875rem}
+.timing-turn{border-left:3px solid #788d62;padding:1.4rem;margin:2rem 0;background:#f0f3e9}
+.timing-turn h3{margin:.5rem 0 1rem}
+.timing-turn p{margin:0}
+.timing-schedule .table-scroll{margin-top:1rem}
+.timing-schedule .text-button{font-size:1rem;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:680px){.timing-period-header,.timing-expressions{grid-template-columns:1fr}.timing-period-header{padding:1.25rem}.timing-chapter-list{grid-template-columns:repeat(2,minmax(0,1fr))}.timing-chapter:last-child:nth-child(odd){grid-column:1/-1}.timing-date-form button{padding:.65rem .8rem}.site-header nav{gap:12px}.unfolding-section{padding-top:2rem}}
+@media print{.timing-date-form,.timing-neighbours,.timing-schedule,.timing-basis:not([open]),.timing-scene:not([open]){display:none}.timing-period-header{background:transparent;color:var(--ink);border:1px solid var(--line)}.timing-period-header .micro-label{color:var(--ink)}.timing-expressions>div,.timing-turn{break-inside:avoid}}
+@media(max-width:680px){.site-header nav{flex-wrap:wrap;justify-content:flex-end;column-gap:.7rem;row-gap:.3rem}.site-header nav>a:first-child{display:none}}

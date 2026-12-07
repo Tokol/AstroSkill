@@ -1,0 +1,11 @@
+{
+  "name": "astroskill",
+  "owner": { "name": "Tokol" },
+  "plugins": [
+    {
+      "name": "vedic-birth-report",
+      "source": "./",
+      "description": "Printed Vedic birth report (HTML + PDF) from name, date, time and place of birth."
+    }
+  ]
+}

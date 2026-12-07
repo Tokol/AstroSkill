@@ -1,0 +1,8 @@
+{
+  "name": "vedic-birth-report",
+  "version": "1.0.0",
+  "description": "Generate a printed Vedic (Jyotish) birth report: North Indian chart, twelve house readings, Vimshottari dasha, and Sade Sati / Dhaiya when relevant. Written as a reflective, wellbeing-oriented reading.",
+  "author": { "name": "Tokol" },
+  "repository": "https://github.com/Tokol/AstroSkill",
+  "keywords": ["astrology", "vedic", "jyotish", "kundali", "dasha", "sade-sati", "report"]
+}
