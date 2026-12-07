@@ -15,6 +15,8 @@ The engine does the calculation and decides the meaning. Claude writes it up in 
 
 The readings are written as a symbolic lens for self-reflection and wellbeing, not as predictions.
 
+📄 **See an example:** [examples/sample-reading.pdf](examples/sample-reading.pdf). It's for a fictional person, Asha Rai, born 15 May 1990, 2:30 PM, Kathmandu.
+
 ## Install
 
 ### Claude Code: as a plugin
@@ -34,8 +36,8 @@ npm install --omit=dev --prefix ~/.claude/skills/vedic-birth-report
 
 ### claude.ai
 
-1. Download the `vedic-birth-report.zip` from the [Releases](https://github.com/Tokol/AstroSkill/releases) page.
-2. In claude.ai, go to **Settings → Capabilities → Skills → Upload skill** (code execution must be on).
+1. Download `vedic-birth-report.skill` from the [latest release](https://github.com/Tokol/AstroSkill/releases/latest).
+2. In claude.ai, go to **Settings → Capabilities → Skills → Upload skill** (code execution must be on). To update an installed version, use **Upload a new version** on the skill and pick the same `.skill` file. If your upload form only accepts `.zip`, use `vedic-birth-report.zip` from the same release.
 
 claude.ai has no browser for PDF conversion, so open the HTML report and use **Print → Save as PDF**.
 
