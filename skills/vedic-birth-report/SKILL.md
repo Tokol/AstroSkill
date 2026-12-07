@@ -1,11 +1,11 @@
 ---
 name: vedic-birth-report
-description: Generate a printed Vedic (Jyotish) birth report as HTML and PDF from a person's name, date, time and place of birth. It includes a North Indian birth chart, a planet table, infographics, readings for all twelve houses, the Vimshottari dasha, and Sade Sati / Dhaiya when relevant. Use when someone asks for a kundali, janma kundali, birth chart report, Vedic astrology reading, horoscope report, dasha, or Sade Sati check from birth details.
+description: Generate a printed Vedic (Jyotish) birth reading as HTML and PDF from a person's name, date, time and place of birth, written in plain, warm, session-style language with no astrology jargon. It covers twelve life areas, the current life chapter (Vimshottari dasha), and Sade Sati / Dhaiya when relevant, with a birth chart and a technical appendix. Use when someone asks for a kundali, janma kundali, birth chart report, Vedic astrology reading, horoscope report, dasha, or Sade Sati check from birth details.
 ---
 
 # Vedic Birth Report
 
-This skill produces a long, print-ready report (HTML always, plus a PDF when a Chromium browser is available). The calculations and all the reading text come from the bundled `engine/`. **Do not rewrite, summarise or add to the house or dasha text.** Your job is to collect correct birth details, run the script and hand over the files.
+This skill produces a print-ready reading of about 30 pages (HTML always, plus a PDF when a Chromium browser is available). The bundled `engine/` does all the calculation and decides the meaning. **You write it up** as a plain-language session, following `references/writing-guide.md`, and a script checks your text and lays out the report.
 
 ## 1. Collect the birth details
 
@@ -44,9 +44,9 @@ The generator needs Node 18+ and `jsdom`. If `<skill>/node_modules/jsdom` is mis
 npm install --omit=dev --prefix <skill>
 ```
 
-## 3. Generate
+## 3. Prepare
 
-Write the details to a JSON file in a working directory. Use a 24-hour `HH:MM` time and an AD `YYYY-MM-DD` date:
+Write the details to `birth.json` in a working directory. Use a 24-hour `HH:MM` time and an AD `YYYY-MM-DD` date:
 
 ```json
 { "name": "Maria Lopez", "date": "1995-03-14", "time": "19:30",
@@ -54,37 +54,54 @@ Write the details to a JSON file in a working directory. Use a 24-hour `HH:MM` t
 ```
 
 ```bash
-node <skill>/scripts/generate.cjs --input birth.json --out <output-dir>
+node <skill>/scripts/prepare.cjs --input birth.json --work ./work
 ```
-
-It takes about 10–30 seconds and prints one JSON line.
 
 | Result | What to do |
 |---|---|
-| `ok: true` | Give the person the `html` and `pdf` paths. If `pdf` is null, say so and tell them to open the HTML in a browser and choose Print → Save as PDF. |
-| `AMBIGUOUS_TIME` | The clock went back that night, so the time happened twice. Ask whether the birth was before or after the clock change, then add `"occurrence": "first"` or `"second"` and run again. |
+| `ok: true` | Go to step 4. `write` lists the files you must create. |
+| `AMBIGUOUS_TIME` | The clock went back that night, so the time happened twice. Ask whether the birth was before or after the clock change, add `"occurrence": "first"` or `"second"`, and run again. |
 | `NONEXISTENT_TIME` | The clock jumped forward, so that time never existed. Ask them to check the birth record. |
 | `MISSING`, `BAD_DATE`, `BAD_TIME`, `BAD_PLACE`, `BAD_TIMEZONE`, `FUTURE` | Fix the input or ask the person, then run again. |
 | `SETUP` | Run the install command from step 2. |
 
-`--as-of YYYY-MM-DD` changes the "today" used for the current dasha and the Saturn window (default: today). `--no-pdf` skips the PDF.
+`--as-of YYYY-MM-DD` changes the "today" used for the current life chapter and the Saturn window (default: today).
 
-## 4. Hand over
+## 4. Write the reading
+
+Read `references/writing-guide.md` first, then `work/brief/key.md`. Then go through `work/brief/TODO.md` **one file at a time**:
+
+1. Read `work/brief/house-01.md`, then write `work/reading/house-01.json`.
+2. Repeat for houses 2–12, then `life-chapters`, then `saturn` (only if listed), then `overview` last.
+
+The notes in `work/brief/` contain astrology terms. They are your **source of meaning, not your wording**. Translate them into everyday life language, give reasons, and don't invent anything that isn't in the brief.
+
+## 5. Render
+
+```bash
+node <skill>/scripts/render.cjs --work ./work --out <output-dir>
+```
+
+- `ok: true` → done. Give the person the `html` and `pdf` paths. If `pdf` is null, tell them to open the HTML in a browser and use Print → Save as PDF.
+- `NEEDS_FIXES` → `problems` lists each file, field and issue (jargon word, missing field, bad JSON). Fix exactly those, then render again. Repeat until it succeeds.
+
+## 6. Hand over
 
 Reply briefly with:
 - the file paths,
-- a few key facts read from the report: ascendant (Lagna), Moon sign and nakshatra, current mahadasha / antardasha, and whether a Sade Sati or Dhaiya section is included,
-- a reminder that the report is symbolic and for reflection, not a prediction.
+- two or three of the overview themes, in plain words,
+- whether a Sade Sati or Dhaiya section is included,
+- a reminder that the reading is for reflection, not prediction.
 
-Don't paste or paraphrase the house readings in chat, and don't add your own predictions.
+Don't paste the whole reading into the chat.
 
 ## What's in the report
 
-1. **Cover:** name, birth data, North Indian Lagna chart, key cards (Lagna, Rashi, Sun sign, current dasha).
-2. **Chart at a glance:** planet table (sign, degree, house, nakshatra-pada, houses ruled, dignity / retrograde / combust) and charts of planets by element, modality and house.
-3. **Contents:** the twelve chapter titles.
-4. **Houses 1–12:** each with a mini chart highlighting the house and its lord, a key-facts panel, and the engine's reading exactly as the app shows it. The app's click-to-open sections are left out.
-5. **Vimshottari dasha:** a life-cycle mahadasha timeline, the current antardasha bar, a mahadasha table and the engine's dasha reading.
-6. **Saturn timing (conditional):** Sade Sati (Saturn in the 12th, 1st or 2nd sign from the natal Moon) and Dhaiya (4th or 8th from the Moon) appear **only if active now or starting within the next 3 years**. Otherwise this section is left out entirely.
+1. **Cover:** name, birth details, birth chart, four key themes.
+2. **At a glance:** who this person is in a nutshell, 4–6 themes, and the twelve life areas with one line each.
+3. **Twelve life areas:** for each one, a headline, the core pattern, *why this shows up for you*, where it helps and where it costs, looking back / right now / going forward, things to try, and a question to sit with.
+4. **Life chapters (Vimshottari dasha):** a life timeline with plain chapter names (Direction, Feeling, Action, Learning, Growth, Connection, Building, Exploring, Letting go), the current chapter and focus, what it supports, what to watch and what helps, and the next shift.
+5. **Sade Sati / Dhaiya (conditional):** included **only if active now or starting within the next 3 years**. Otherwise it is left out entirely.
+6. **Appendix for astrologers:** chart, planet table, house table and dasha dates, so the technical detail is still available.
 
 Settings: sidereal zodiac, Lahiri ayanamsa (an approximation; see `tests/`), whole-sign houses, mean Rahu. Dates in the report are UTC.

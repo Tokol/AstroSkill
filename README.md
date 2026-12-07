@@ -1,14 +1,17 @@
 # AstroSkill: Vedic Birth Report for Claude
 
-A Claude skill that turns a name, date, time and place of birth into a long, print-ready **Vedic (Jyotish) birth report** (HTML, plus PDF where a Chromium browser is available).
+A Claude skill that turns a name, date, time and place of birth into a print-ready **Vedic (Jyotish) birth reading** of about 30 pages (HTML, plus PDF where a Chromium browser is available). It's written like a real one-to-one session: plain, warm language with reasons, and no astrology jargon.
 
 Claude collects the birth details and asks follow-up questions whenever something is unclear: AM/PM, day/month order, which "Springfield", or a clock-change hour. It confirms the details with you, then generates the report:
 
-- **Cover:** North Indian Lagna chart, birth data, Lagna, Moon sign and nakshatra, current dasha
-- **Chart at a glance:** planet table (sign, degree, house, nakshatra-pada, rulership, dignity) and element / modality / house charts
-- **Twelve house chapters:** each with a mini chart and key facts, followed by a reflective reading
-- **Vimshottari dasha:** life-cycle timeline, current antardasha, period table and reading
+- **Cover:** birth chart, birth details and key themes
+- **At a glance:** who you are in a nutshell, plus the twelve life areas in one line each
+- **Twelve life areas:** the core pattern, *why it shows up for you*, strengths and costs, past, present and future, what to try, and a question to sit with
+- **Life chapters (Vimshottari dasha):** a life timeline with plain chapter names, the chapter you're in now, and the next shift
 - **Sade Sati and Dhaiya:** included **only** when active now or starting within the next 3 years
+- **Appendix for astrologers:** planet table, house table and dasha dates
+
+The engine does the calculation and decides the meaning. Claude writes it up in everyday language following `references/writing-guide.md`, and a checker rejects any astrology jargon before the report is built.
 
 The readings are written as a symbolic lens for self-reflection and wellbeing, not as predictions.
 
@@ -59,7 +62,8 @@ Sidereal zodiac, Lahiri ayanamsa (approximation), whole-sign houses, mean Rahu w
 cd skills/vedic-birth-report
 npm install
 npm test
-node scripts/generate.cjs --input birth.json --out ./out
+node scripts/prepare.cjs --input birth.json --work ./work   # then write work/reading/*.json
+node scripts/render.cjs --work ./work --out ./out
 ```
 
 ## Third-party licenses

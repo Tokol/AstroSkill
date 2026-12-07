@@ -53,13 +53,13 @@ function barGroup(title, rows, { width = 300 } = {}) {
 }
 
 /* Mahadasha life timeline + optional "today" marker. */
-function dashaTimeline(mahadashas, birthMs, nowMs, { width = 720 } = {}) {
+function dashaTimeline(mahadashas, birthMs, nowMs, { width = 720, label = n => n } = {}) {
   const start = birthMs, end = mahadashas.at(-1).end, span = end - start, x0 = 10, x1 = width - 10;
   const X = t => x0 + ((t - start) / span) * (x1 - x0);
   const ageTicks = []; for (let a = 0; ; a += 10) { const t = start + a * 365.25 * 86400000; if (t > end) break; ageTicks.push({ a, x: X(t) }); }
   const bars = mahadashas.map((m, i) => { const a = X(m.start), b = X(m.end), w = b - a;
     return `<rect x="${a}" y="34" width="${Math.max(1, w - 1.5)}" height="34" fill="${PLANET_COLOR[m.major]}" opacity="${m.current ? 1 : 0.78}"/>` +
-      (w > 34 ? `<text x="${a + w / 2}" y="56" text-anchor="middle" font-size="11.5" font-weight="600" fill="#fff">${esc(m.major)}</text>` : '') +
+      (w > String(label(m.major)).length * 6 + 10 ? `<text x="${a + w / 2}" y="56" text-anchor="middle" font-size="${w > 60 ? 11 : 9}" font-weight="600" fill="#fff">${esc(label(m.major))}</text>` : '') +
       (i > 0 && X(m.start) - X(mahadashas[i - 1].start) > 22 ? `<text x="${a + 2}" y="84" font-size="9" fill="#5d6573">${year(m.start)}</text>` : '') +
       (i === 0 ? `<text x="${a}" y="84" font-size="9" fill="#5d6573">Birth</text>` : ''); }).join('');
   const now = nowMs >= start && nowMs <= end ? `<line x1="${X(nowMs)}" x2="${X(nowMs)}" y1="22" y2="74" stroke="#b03a2e" stroke-width="2"/><text x="${X(nowMs)}" y="16" text-anchor="middle" font-size="10" font-weight="600" fill="#b03a2e">Today</text>` : '';
@@ -69,11 +69,11 @@ function dashaTimeline(mahadashas, birthMs, nowMs, { width = 720 } = {}) {
 }
 
 /* Antardashas inside one mahadasha. */
-function antardashaBar(periods, nowMs, { width = 720 } = {}) {
+function antardashaBar(periods, nowMs, { width = 720, label = n => ABBR[n] } = {}) {
   const start = periods[0].start, end = periods.at(-1).end, x0 = 10, x1 = width - 10, X = t => x0 + ((t - start) / (end - start)) * (x1 - x0);
   const bars = periods.map(p => { const a = X(p.start), w = X(p.end) - a, cur = p.start <= nowMs && p.end > nowMs;
     return `<rect x="${a}" y="26" width="${Math.max(1, w - 1.5)}" height="28" fill="${PLANET_COLOR[p.minor]}" opacity="${cur ? 1 : 0.55}"/>` +
-      (w > 30 ? `<text x="${a + w / 2}" y="44" text-anchor="middle" font-size="10.5" font-weight="600" fill="#fff">${esc(ABBR[p.minor])}</text>` : ''); }).join('');
+      (w > String(label(p.minor)).length * 5.6 + 8 ? `<text x="${a + w / 2}" y="44" text-anchor="middle" font-size="${w > 62 ? 10 : 8}" font-weight="600" fill="#fff">${esc(label(p.minor))}</text>` : ''); }).join('');
   const now = nowMs >= start && nowMs <= end ? `<line x1="${X(nowMs)}" x2="${X(nowMs)}" y1="16" y2="60" stroke="#b03a2e" stroke-width="2"/><text x="${X(nowMs)}" y="11" text-anchor="middle" font-size="10" font-weight="600" fill="#b03a2e">Today</text>` : '';
   return `<svg class="timeline-svg" viewBox="0 0 ${width} 80" width="100%" role="img" aria-label="Antardasha timeline" font-family="Inter, system-ui, sans-serif">${bars}${now}` +
     `<text x="${x0}" y="74" font-size="9.5" fill="#5d6573">${day(start)}</text><text x="${x1}" y="74" text-anchor="end" font-size="9.5" fill="#5d6573">${day(end)}</text></svg>`;
