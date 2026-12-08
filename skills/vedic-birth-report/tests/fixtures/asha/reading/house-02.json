@@ -17,10 +17,10 @@
   "You notice when something is out of balance."
  ],
  "challenges": [
-  "A generous intention can hide what it's really costing you.",
-  "You may take someone else's satisfaction as proof that things are fair.",
-  "You keep the peace instead of naming a preference.",
-  "You can feel you must keep proving your care."
+  "You give more than you can afford, in money, time or energy, and say nothing.",
+  "You let resentment build quietly instead of renegotiating.",
+  "You avoid money conversations because they feel unkind.",
+  "You let someone else's happiness stand in for proof that the deal is fair."
  ],
  "past": "You may have grown up with an unspoken rule that keeping things pleasant mattered more than saying what you wanted. It made you a gracious, easy presence, and perhaps someone whose own needs were easy to overlook.",
  "present": "Think of an agreement with room for two signatures and two distinct voices. In money conversations right now, notice whether your share of the deal was something you chose, or something you simply absorbed.",
@@ -30,5 +30,13 @@
   "Before agreeing to a shared expense or favour, name to yourself what it will cost you.",
   "In one close relationship, say a preference out loud even when the 'easy' answer is available.",
   "Keep a small amount of money, or time, that is simply yours."
- ]
+ ],
+ "sabotage": {
+  "trigger": "Someone close needs something, or a shared cost comes up.",
+  "pattern": "You say yes quickly and generously, and cover the gap yourself rather than discuss it.",
+  "cost": "Over time you feel used, and you can't fully enjoy what you've built because part of you is keeping score.",
+  "payoff": "Generosity keeps things pleasant and keeps you needed. Nobody can say you're difficult.",
+  "warning": "You catch yourself doing private maths about who owes what. That's the moment to say it out loud."
+ },
+ "others": "People experience you as warm and easy, sometimes too easy. They may genuinely not know what you want, because you rarely say it, and then be confused when you seem hurt about an arrangement they thought you were happy with."
 }

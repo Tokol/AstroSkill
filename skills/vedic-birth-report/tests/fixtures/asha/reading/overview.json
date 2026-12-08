@@ -1,8 +1,18 @@
 {
  "opening": [
   "You're a clear thinker with a generous heart. You notice what others miss, you turn messy situations into something workable, and you care deeply about fairness and appreciation in your relationships. People trust you to tell the truth and to show up.",
-  "Running through your whole reading is one tension: being right versus being close. Your sharp eye and high standards make you valuable, and they can also make you harder on yourself and others than you need to be. Your growth, almost everywhere, comes from pairing clarity with curiosity, and effort with rest."
+  "The honest picture: you often trade closeness for being right, and rest for being useful. Your sharpest strengths, seeing the flaw and carrying the load, are also how you most often get in your own way. Your two hardest areas are your sense of self and the way you act and speak up, so that's where the real work is."
  ],
+ "symbol": {
+  "name": "The lighthouse",
+  "text": "A lighthouse sees the rocks before anyone else does and warns every passing ship. It is steady, honest and genuinely useful. But it stands alone at the edge, and on calm nights nobody notices it at all, so it can start to feel that being right is the only reason it's there."
+ },
+ "story": {
+  "figure": "Ignaz Semmelweis",
+  "when": "1818–1865, Hungary",
+  "story": "Working in a Vienna hospital in the 1840s, Semmelweis discovered that when doctors washed their hands, far fewer mothers died after childbirth. This was decades before anyone understood germs, and he was right. But when colleagues doubted him, he attacked them in angry letters instead of patiently persuading them. His discovery was rejected for years, and it only became standard practice long after his lifetime.",
+  "lesson": "Being right is not enough. How you deliver the truth decides whether anyone acts on it."
+ },
  "themes": [
   {
    "title": "The careful truth-teller",
@@ -25,5 +35,25 @@
    "text": "Change and trust matter a lot to you. One small, observable step beats both panic and endless analysis."
   }
  ],
- "closing": "You don't need to become someone else. The qualities in this reading are already yours. The work is to use them with a little more ease, so that your clarity, generosity and steadiness support you as much as they support everyone around you."
+ "sabotage": [
+  {
+   "title": "Winning instead of connecting",
+   "text": "When challenged, you push your point until others give in. You're often right, but people stop sharing ideas with you early, and you end up more alone in decisions than you need to be."
+  },
+  {
+   "title": "Doing it all yourself",
+   "text": "You take over, say yes and grind through. It looks like strength, but it leaves you exhausted and others sidelined, and it quietly builds resentment on both sides."
+  },
+  {
+   "title": "Disappearing without a word",
+   "text": "When you're overloaded or unsure, you withdraw from people and groups without explaining. It protects you in the moment, but it costs you support and leaves others guessing."
+  }
+ ],
+ "blindSpots": [
+  "How often your 'helpful' corrections feel like criticism to others.",
+  "How much you're carrying, until you're already exhausted.",
+  "That your generosity can hide what you actually want.",
+  "That excitement and real fit aren't the same thing."
+ ],
+ "closing": "None of this makes you difficult or broken. These are the shadows of real strengths: clarity, generosity and steadiness. The work is to notice the moment a strength turns into a habit that costs you, and choose differently there. You already have everything you need to do that."
 }

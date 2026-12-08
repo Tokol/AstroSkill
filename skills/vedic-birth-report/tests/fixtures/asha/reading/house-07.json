@@ -17,10 +17,11 @@
   "You take commitment seriously."
  ],
  "challenges": [
-  "Conversation can become persuasion instead of discovery.",
-  "You may mistake agreement for an absence of honest difference.",
-  "Work and public demands can crowd out time together.",
-  "Idealism can overlook what the other person actually needs."
+  "You persuade instead of listen, warmly but firmly.",
+  "You idealise partners, then feel let down by ordinary reality.",
+  "You let work and public commitments outrank the relationship.",
+  "You avoid conflict until it becomes a bigger one.",
+  "You give generously, then expect the same without asking."
  ],
  "past": "What you learned to expect from close relationships may have centred on giving: being the generous, understanding one. It made you a loving partner, and perhaps one who was slower to ask for what you needed in return.",
  "present": "Think of a calendar with room for both a public promise and a private one. In your closest relationship, notice whether there's a question you keep answering for the other person instead of asking them.",
@@ -37,5 +38,13 @@
   "In your next important conversation, ask one question you don't already know the answer to.",
   "Protect regular time together that work can't touch.",
   "Say one need of your own plainly, without wrapping it in generosity."
- ]
+ ],
+ "sabotage": {
+  "trigger": "A partner sees something differently, or wants something you hadn't planned for.",
+  "pattern": "You explain your view more warmly and more persistently, until they agree.",
+  "cost": "Your partner feels unheard, and you lose the version of the relationship that could include both of you.",
+  "payoff": "Winning them over feels like closeness, and it keeps the shared picture you imagined intact.",
+  "warning": "You realise you've been talking for a while and haven't asked a single question. Ask one, then wait."
+ },
+ "others": "Partners feel loved and appreciated by you, and sometimes quietly managed. They may feel that disagreeing with you takes a lot of energy, so they save it for big things. That leaves small resentments unspoken."
 }

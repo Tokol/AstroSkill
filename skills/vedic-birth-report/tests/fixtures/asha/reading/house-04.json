@@ -17,10 +17,10 @@
   "You adapt home life as your needs change."
  ],
  "challenges": [
-  "A worthwhile invitation can quietly take over the evening you needed.",
-  "Work and duty can follow you home uninvited.",
-  "You may care for everyone's comfort before your own.",
-  "You can feel restless even in a good home."
+  "You host and help until there's nothing left for you.",
+  "You let work into every evening and call it flexibility.",
+  "You can be restless and critical about home even when it's good.",
+  "You keep family expectations going that nobody has questioned in years."
  ],
  "past": "The home you grew up in may have run on generous expectations: being welcoming, being helpful, believing the best. Some of them made belonging easy. Others may have asked more of you than you could give, and were never quite said out loud.",
  "present": "Picture a coat hook by the door where you can hang your role for the evening. Notice how often you actually use it, and what happens to your mood on the nights you don't.",
@@ -30,5 +30,13 @@
   "Create a clear end-of-work ritual, like closing the laptop or changing clothes.",
   "Protect one evening a week with no hosting and no obligations.",
   "Ask your household to say out loud the expectations they've been assuming."
- ]
+ ],
+ "sabotage": {
+  "trigger": "An invitation, a work message or a family request arrives in your free time.",
+  "pattern": "You say yes, take the call, or open the door, every time.",
+  "cost": "You never really rest at home, so you carry low-level tiredness everywhere else.",
+  "payoff": "Being welcoming and available makes you feel like a good person and keeps you connected.",
+  "warning": "You feel a flash of irritation when someone asks for something at home. That's your limit talking."
+ },
+ "others": "Guests and family love being around you. Partners and housemates may feel that home is never fully private, because there's always someone or something else in the room, even if it's just your work."
 }

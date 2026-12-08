@@ -17,10 +17,10 @@
   "You stay open to an exception."
  ],
  "challenges": [
-  "You may keep a belief agreeable after it stops fitting you.",
-  "You can borrow certainty from someone whose life differs from yours.",
-  "Your own preference may come out late, or not at all.",
-  "You may expect certainty to come from capability."
+  "You agree with people you admire and lose your own view.",
+  "You keep beliefs that no longer fit because changing them feels disloyal.",
+  "You can lecture once you're sure of a principle.",
+  "You borrow certainty from mentors instead of testing it yourself."
  ],
  "past": "You may have grown up looking to others, like teachers, family and respected figures, for the right way to see things. It gave you a rich education, and perhaps a habit of deferring when your own view was just as valid.",
  "present": "Think of two readers exchanging notes in the margins of the same book. In conversations about big questions right now, notice whether your notes are in the margin too.",
@@ -30,5 +30,13 @@
   "When someone gives advice, ask yourself what their situation has that yours doesn't.",
   "Write down three principles you'd still hold if no one agreed with you.",
   "In your next disagreement about a big question, say your view before agreeing."
- ]
+ ],
+ "sabotage": {
+  "trigger": "Someone you respect states a strong opinion about how life should be lived.",
+  "pattern": "You nod along, then quietly feel unsure about your own direction for days.",
+  "cost": "You end up following paths that suit someone else's life, and wonder later why they don't fit.",
+  "payoff": "Agreeing keeps the relationship warm and spares you the risk of being wrong on your own.",
+  "warning": "You feel relieved when someone gives you the answer. Write your own view down before adopting theirs."
+ },
+ "others": "Teachers and mentors enjoy you as a student. People with different views may find you more agreeable than honest, unsure where you actually stand until much later."
 }

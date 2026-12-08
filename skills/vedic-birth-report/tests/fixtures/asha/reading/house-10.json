@@ -17,10 +17,10 @@
   "You bring purpose to your role."
  ],
  "challenges": [
-  "You may hide uncertainty to appear capable.",
-  "Debating the next step can replace taking it.",
-  "Being dependable can turn into being permanently available.",
-  "You may let the role carry your whole sense of worth."
+  "You hide uncertainty to look competent.",
+  "You argue the next step instead of taking it.",
+  "You become the person who's always available.",
+  "You tie your self-worth so tightly to work that criticism hits hard."
  ],
  "past": "Earlier in your working life, being the capable one may have meant having the answer. It built your reputation, and perhaps a reluctance to say 'I don't know yet'.",
  "present": "Picture an inspection that reaches a support nobody can see clearly. Notice how much easier the confident report would be, and how much more useful the honest one is.",
@@ -30,5 +30,13 @@
   "In your next report or update, include one clearly labelled uncertainty.",
   "Agree the limits of a responsibility when you take it on.",
   "When a discussion goes in circles, propose a small test instead."
- ]
+ ],
+ "sabotage": {
+  "trigger": "You're given responsibility for something with missing information or high visibility.",
+  "pattern": "You over-prepare, over-explain and keep revisiting the plan so nobody can find a hole in it.",
+  "cost": "Deadlines slip, colleagues get frustrated, and you exhaust yourself defending work that was already good enough.",
+  "payoff": "If you've checked everything, nobody can say you weren't capable.",
+  "warning": "You're editing something for the fifth time and the changes are getting smaller. Ship it."
+ },
+ "others": "Colleagues trust your judgement and value your thoroughness. They may also find you hard to move once you've built a case, and wish you'd say 'I don't know yet' sooner."
 }

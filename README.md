@@ -1,13 +1,13 @@
 # AstroSkill: Vedic Birth Report for Claude
 
-A Claude skill that turns a name, date, time and place of birth into a print-ready **Vedic (Jyotish) birth reading** of about 30 pages (HTML, plus PDF where a Chromium browser is available). It's written like a real one-to-one session: plain, warm language with reasons, and no astrology jargon.
+A Claude skill that turns a name, date, time and place of birth into a print-ready **Vedic (Jyotish) birth reading** of about 30 pages (HTML, plus PDF where a Chromium browser is available). It's written like a real one-to-one session: plain, honest language with reasons, including where you get in your own way, and no astrology jargon.
 
 Claude collects the birth details and asks follow-up questions whenever something is unclear: AM/PM, day/month order, which "Springfield", or a clock-change hour. It confirms the details with you, then generates the report:
 
 - **Cover:** birth chart, birth details and key themes
-- **At a glance:** who you are in a nutshell, plus the twelve life areas in one line each
-- **Twelve life areas:** the core pattern, *why it shows up for you*, strengths and costs, past, present and future, what to try, and a question to sit with
-- **Life chapters (Vimshottari dasha):** a life timeline with plain chapter names, the chapter you're in now, and the next shift
+- **At a glance:** who you are in a nutshell, your three self-sabotage patterns, blind spots, and a chart of where life flows and where it takes effort
+- **Twelve life areas:** the core pattern, *why it shows up for you*, strengths and costs, **how you get in your own way**, what others may experience, past, present and future, and what to try
+- **Life chapters (Vimshottari dasha):** personal chapter names, every chapter so far explained, and the next three years focus by focus, each marked supportive, mixed or demanding
 - **Sade Sati and Dhaiya:** included **only** when active now or starting within the next 3 years
 - **Appendix for astrologers:** planet table, house table and dasha dates
 

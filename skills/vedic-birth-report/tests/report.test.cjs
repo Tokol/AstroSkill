@@ -46,6 +46,13 @@ test('render builds a plain-language report: cover, overview, 12 areas, life cha
   assert.ok(doc.querySelector('.cover svg.kundali'));
   assert.ok(doc.querySelector('.saturn-section'));
   assert.ok(doc.querySelector('.appendix table.planets'));
+  assert.equal(doc.querySelectorAll('section.house .loop-steps .step').length, 60);   // 5 steps × 12 areas
+  assert.equal(doc.querySelectorAll('section.house .others').length, 12);
+  assert.equal(doc.querySelectorAll('.sab-cards > div').length, 3);
+  assert.ok(doc.querySelector('.balance-fig svg'));
+  assert.equal(doc.querySelectorAll('.ahead-card').length, 3);
+  assert.equal(doc.querySelectorAll('.chapters .chap').length, 5);
+  assert.equal(doc.querySelector('.bt-warning'), null);
   // Outside the appendix and charts, no planet or sign names.
   const body = [...doc.querySelectorAll('section.house, .overview-page, .life p, .life li, .life .headline')].map(e => e.textContent).join(' ');
   assert.doesNotMatch(body, /\b(Mercury|Jupiter|Venus|Rahu|Ketu|Aries|Capricorn|Pisces|ascendant|nakshatra)\b/);
@@ -61,8 +68,15 @@ test('render refuses jargon and missing fields, and says exactly where', () => {
   assert.match(issues, /why\[0\]: contains the planet name "Mercury"/);
   assert.match(issues, /why\[0\]: contains astrology jargon/);
   assert.match(issues, /question: must be a non-empty string/);
-  assert.equal(check('saturn.json', 'saturn', { headline: 'Saturn slows things down', intro: ['Sade Sati with Saturn near your Moon.'], phases: { 'dhaiya-0': 'x' }, helps: ['rest'] }, { ids: ['dhaiya-0'] }).length, 0);
-  assert.ok(check('saturn.json', 'saturn', { headline: 'x', intro: ['Saturn and Jupiter'], phases: {}, helps: ['a'] }, { ids: ['dhaiya-0'] }).length >= 2);
+  const sat = { headline: 'Saturn slows things down', intro: ['Sade Sati with Saturn near your Moon.'], phases: { 'dhaiya-0': 'x' }, tests: 'Patience.', sabotage: ['Rushing'], helps: ['rest'] };
+  assert.equal(check('saturn.json', 'saturn', sat, { ids: ['dhaiya-0'] }).length, 0);
+  assert.ok(check('saturn.json', 'saturn', { ...sat, intro: ['Saturn and Jupiter'], phases: {} }, { ids: ['dhaiya-0'] }).length >= 2);
+  // Honest, never cruel: labels, diagnoses and catastrophes are refused.
+  const harsh = check('house-01.json', 'house', { ...good, others: 'Honestly, you can be toxic and a bit of a narcissist.' });
+  assert.match(harsh.map(p => p.issue).join(' '), /toxic/);
+  // The hard side must get at least as much room as the strengths, and the loop must be complete.
+  const soft = check('house-01.json', 'house', { ...good, challenges: ['One.'], sabotage: { ...good.sabotage, payoff: '' } }).map(p => p.field);
+  assert.ok(soft.includes('challenges') && soft.includes('sabotage.payoff'));
 });
 
 test('render reports missing reading files instead of building a partial report', () => {
@@ -86,4 +100,33 @@ test('unclear or invalid birth details stop prepare with a clear code', () => {
   assert.equal(go({ ...base, place: { ...base.place, timezone: 'Nepal' } }).code, 'BAD_TIMEZONE');
   assert.equal(go({ ...base, date: '2030-01-01' }).code, 'FUTURE');
   assert.deepEqual(go({ ...base, time: '' }).missing, ['time']);
+});
+
+test('difficulty levels, period leanings and birth-time warnings come from the chart', () => {
+  const work = tmp(), out = tmp();
+  const r = run('prepare.cjs', ['--input', path.join(FIX, 'birth.json'), '--work', work, '--as-of', '2026-12-07']);
+  assert.equal(r.ok, true);
+  const data = JSON.parse(fs.readFileSync(path.join(work, 'data.json'), 'utf8'));
+  assert.equal(data.houses[0].ease.level, 'takes real effort');      // identity: driver pulled into a demanding area
+  assert.equal(data.houses[5].ease.level, 'flows more easily');      // daily life: strong, well-placed driver
+  assert.deepEqual(data.dasha.ahead.map(a => a.tone), ['mixed', 'demanding', 'supportive']);
+  assert.deepEqual(data.dasha.told, ['maha-0', 'maha-1', 'maha-2', 'maha-3', 'maha-4']);
+  assert.match(fs.readFileSync(path.join(work, 'brief', 'house-01.md'), 'utf8'), /genuine struggle area/);
+  // 14:10 is about three minutes after the rising sign changed, so the report warns.
+  const dir = tmp();
+  const w2 = path.join(dir, 'w');
+  const r2 = run('prepare.cjs', ['--input', writeInput(dir, { ...base, time: '14:10' }), '--work', w2, '--as-of', '2026-12-07']);
+  assert.equal(r2.ok, true);
+  const d2 = JSON.parse(fs.readFileSync(path.join(w2, 'data.json'), 'utf8'));
+  assert.ok(d2.birthTime.earlier && d2.birthTime.earlier.minutes <= 15, JSON.stringify(d2.birthTime));
+  fs.cpSync(path.join(FIX, 'reading'), path.join(w2, 'reading'), { recursive: true });
+  const ids = JSON.parse(fs.readFileSync(path.join(w2, 'data.json'), 'utf8')).dasha;
+  const life = JSON.parse(fs.readFileSync(path.join(w2, 'reading', 'life-chapters.json'), 'utf8'));
+  for (const id of ids.told) life.chapters[id] = life.chapters[id] || 'A chapter.';
+  for (const a of ids.ahead) life.ahead[a.id] = life.ahead[a.id] || 'A focus.';
+  fs.writeFileSync(path.join(w2, 'reading', 'life-chapters.json'), JSON.stringify(life));
+  if (!d2.saturn.ids.length) fs.rmSync(path.join(w2, 'reading', 'saturn.json'), { force: true });
+  const html = run('render.cjs', ['--work', w2, '--out', out, '--no-pdf']);
+  assert.equal(html.ok, true, JSON.stringify(html));
+  assert.match(fs.readFileSync(html.html, 'utf8'), /Check your birth time/);
 });

@@ -1,6 +1,6 @@
 {
  "title": "Who you are",
- "headline": "You see the flaw in a plan before anyone else does, and you can't quite rest until it's fixed.",
+ "headline": "You see the flaw in a plan before anyone else does, and you'd often rather be right than be close.",
  "opening": [
   "You're the person who notices what doesn't add up. In a meeting, a family discussion or a half-finished plan, your mind goes straight to the weak point: the missing detail, the promise nobody has checked, the part that will break later. You don't do it to be difficult. You do it because an unclear situation genuinely bothers you, and turning it into something people can actually use feels like the most useful thing you can offer.",
   "That's also where your confidence lives. You feel most like yourself when you've understood something properly and helped others understand it too. The catch is that you can feel personally smaller whenever your judgement or your role is questioned, as if a disagreement about the plan were a verdict on you.",
@@ -17,10 +17,11 @@
   "People trust you to tell them the truth."
  ],
  "challenges": [
-  "You can keep searching for problems after a good enough answer has arrived.",
-  "A correction can come across as criticism, so good points get resisted.",
-  "You may take challenges to your role as challenges to your worth.",
-  "To avoid friction, you sometimes soften a message until its point disappears."
+  "You correct people even when nobody asked, and it lands as criticism.",
+  "Being right becomes a way of staying in control.",
+  "You take challenges to your role as attacks on your worth, and defend harder than the moment needs.",
+  "You re-check decisions you've already made, and stall the people waiting on you.",
+  "When you fear friction, you swing the other way and say nothing useful at all."
  ],
  "past": "Earlier in life, being the one who understood, or who spotted the mistake, may have been how you earned a voice. It worked. But it may also have taught you that you're valued for being right, which makes being wrong feel heavier than it needs to.",
  "present": "Picture a shared plan that looks promising, while a quiet doubt about whether everyone will keep their side keeps pulling at your attention. Notice which part of that doubt is about the plan, and which part is really about whether you'll be taken seriously.",
@@ -30,5 +31,13 @@
   "Before pointing out a flaw, ask one question about the other person's goal.",
   "Give yourself a 'good enough' line for decisions, and stop checking once you've reached it.",
   "When you feel diminished in a disagreement, say the fact out loud: 'We disagree about the plan, not about me.'"
- ]
+ ],
+ "sabotage": {
+  "trigger": "Someone questions your judgement, or a plan has a gap that others seem relaxed about.",
+  "pattern": "You push the correction harder, keep explaining, and don't let the conversation move on until they concede.",
+  "cost": "People stop bringing you their ideas early. You get left out of decisions you could have improved, and then feel overlooked.",
+  "payoff": "Being right feels safe. While you're the one who sees clearly, you don't have to feel unsure or small.",
+  "warning": "You notice you're repeating your point a third time. Stop, and ask what the other person is trying to achieve."
+ },
+ "others": "People respect your sharpness, but they can feel quietly graded around you. Some will agree just to end the discussion, which means you lose their real opinion. Those closest to you may have stopped telling you about half-finished plans because they don't want the inspection yet."
 }

@@ -21,5 +21,24 @@
   "Let feelings inform decisions without making them the only evidence.",
   "Give new interests a dependable rhythm."
  ],
- "next": "Around 10 January 2028 the focus shifts to action: making clear moves and getting things done. Then, in January 2029, a new long chapter of growth begins, centred on finding a larger purpose. Use the current period to sense what genuinely fits, so that what you act on later is worth building."
+ "next": "Around 10 January 2028 the focus shifts to action: making clear moves and getting things done. Then, in January 2029, a new long chapter of growth begins, centred on finding a larger purpose. Use the current period to sense what genuinely fits, so that what you act on later is worth building.",
+ "tests": "This chapter tests whether you can tell the difference between what genuinely fits you and what is merely exciting. Right now it also tests whether you can steady your feelings enough to choose well, instead of letting each mood redirect you.",
+ "sabotage": [
+  "Starting several new things and finishing none of them.",
+  "Mistaking restlessness for a sign you need a big change.",
+  "Making major decisions on a single strong feeling.",
+  "Dismissing steady, ordinary progress as boring."
+ ],
+ "chapters": {
+  "maha-0": "Your earliest years were shaped by a search for direction: who to look up to and what to believe. You may have absorbed strong views from the adults around you, for better and worse, before you had your own.",
+  "maha-1": "Through your childhood, feelings and personal interests ran the show. This was likely when your creative side and your sensitivity formed, and when your mood began to decide what you enjoyed. It's also where enjoyment may first have become tied to doing things well.",
+  "maha-2": "From about age 13 to 20, life pushed you into action: effort, routines, competing and proving yourself. It likely built your work ethic and your habit of fixing things yourself, and perhaps also the habit of taking on too much without asking for help.",
+  "maha-3": "Since 2011 you've been exploring: new interests, new people and new versions of yourself. It has opened doors, but it can also leave you chasing intensity and unsure what truly fits. This is the chapter you're in now, until early 2029.",
+  "maha-4": "From 2029 a long chapter of growth begins, centred on your work and purpose, and touching home and partnership. It can bring a bigger role and a clearer sense of direction. The risk is promising more than your everyday life can actually sustain."
+ },
+ "ahead": {
+  "sub-0": "Until January 2028, your feelings are front and centre inside your exploring chapter. It's a good time to notice what genuinely nourishes you. The test is not letting every mood rewrite your plans. You could make it harder by quitting good things on a bad day, or jumping at a shiny option just because it feels thrilling.",
+  "sub-1": "From January 2028 to January 2029 the focus turns to action, especially in your daily routines and work. This one leans demanding: the urge to push and the urge to explore pull against each other. You could make it harder by overloading your schedule, forcing results, or treating friction at work as a fight you have to win. Pace yourself and pick your battles.",
+  "sub-2": "From January 2029 a new long chapter of growth begins, with growth as its first focus too. It leans supportive: opportunities to take on a bigger role and work you believe in. The honest risk is over-promising, saying yes to every exciting responsibility and then struggling to deliver. Choose a few commitments and do them properly."
+ }
 }

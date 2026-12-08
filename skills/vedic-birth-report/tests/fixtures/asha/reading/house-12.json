@@ -17,10 +17,10 @@
   "You can adapt your rest to what you actually need."
  ],
  "challenges": [
-  "Rest can become an image of independence rather than real ease.",
-  "You may withdraw without explaining what needs to change.",
-  "Your preferences can get adapted away to suit others.",
-  "Stopping completely is hard; you keep planning."
+  "You withdraw without saying why, and leave others guessing.",
+  "You turn rest into a project to improve yourself.",
+  "You find it hard to switch off; part of you is always planning.",
+  "You let others' preferences shape even your private time."
  ],
  "past": "You may have learned that time alone had to be justified, as productive, meaningful or earned. It gave you a reflective inner life, and perhaps made simple rest feel like a luxury.",
  "present": "Picture a traveller pausing in a quiet courtyard with a book. Notice whether your pauses this month were truly yours, or shaped by what you thought a pause should look like.",
@@ -30,5 +30,13 @@
   "Plan one quiet activity purely because you'd enjoy it, not because it's improving.",
   "When you step back, tell the people affected what you're pausing and when you'll return.",
   "Notice one obligation you could quietly release this month."
- ]
+ ],
+ "sabotage": {
+  "trigger": "You feel overloaded, misunderstood or simply tired of people.",
+  "pattern": "You pull back into your own world, go quiet and stop responding.",
+  "cost": "People feel shut out, and you lose support exactly when you need it.",
+  "payoff": "Withdrawing feels like control and protection. Nobody can ask anything of you.",
+  "warning": "You notice you're avoiding messages from people you like. Tell them you need a few days; don't just vanish."
+ },
+ "others": "People know you need space, but they can experience your silences as distance or disapproval. Those closest may worry, or take it personally, because they don't know what your retreats are about."
 }

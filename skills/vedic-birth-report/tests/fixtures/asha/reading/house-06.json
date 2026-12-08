@@ -17,10 +17,10 @@
   "You can turn care into a sustainable routine."
  ],
  "challenges": [
-  "Rest gets postponed until the list is done, and it never is.",
-  "You can accept a repeating burden because you managed it once.",
-  "Discipline can squeeze out the interest it was meant to protect.",
-  "Endurance may become your only proof that you're doing enough."
+  "You overwork and call it being reliable.",
+  "You treat rest as something you have to earn.",
+  "You stick to routines that stopped working long ago.",
+  "You quietly resent people who do less, but don't say so."
  ],
  "past": "You may have learned that being useful was the safest way to be valued: the one who shows up, does the work and doesn't complain. It made you capable, and perhaps slow to say when you'd had enough.",
  "present": "Picture a week that's become too full. Look at what an ordinary week can actually hold, and which commitments you're carrying simply because no one else will.",
@@ -30,5 +30,13 @@
   "Put rest on the calendar as a fixed appointment, not a reward.",
   "Once a month, review your recurring commitments and drop or hand off one.",
   "Tell someone your limit before you reach it."
- ]
+ ],
+ "sabotage": {
+  "trigger": "A new task appears, or someone else drops the ball.",
+  "pattern": "You absorb it into your routine without complaint and push your own needs later.",
+  "cost": "Burnout creeps up slowly, and the interests your routines were meant to protect get squeezed out.",
+  "payoff": "Being the dependable one feels safe. It's hard to be criticised when you're always doing more.",
+  "warning": "Your to-do list is longer at the end of the week than at the start, every week. Drop something on purpose."
+ },
+ "others": "Colleagues and family rely on you heavily, and many don't realise how much you carry. When you finally snap or withdraw, it can seem sudden to them, because you never said you were overloaded."
 }

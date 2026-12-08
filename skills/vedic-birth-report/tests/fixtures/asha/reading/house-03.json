@@ -1,6 +1,6 @@
 {
  "title": "Courage and voice",
- "headline": "Your courage shows up in practical action: the willingness to roll up your sleeves and fix what's in front of you.",
+ "headline": "Your courage is practical and fast. The problem is that you often act before anyone else has had a chance to speak.",
  "opening": [
   "You're not someone who waits for perfect conditions. When something needs doing, you'd rather make a start than talk about it. Your courage is practical: tackling the overflowing inbox, the difficult task nobody wants, the problem that keeps coming back.",
   "Your voice works the same way. You say things directly and with conviction. Underneath, you're more private and intense than people realise: when you commit to something, you commit fully.",
@@ -17,10 +17,11 @@
   "You're dependable when effort is needed."
  ],
  "challenges": [
-  "You may take on another demand before checking what you can carry.",
-  "Your directness can close a conversation that needed more listening.",
-  "You keep refining privately instead of sharing early.",
-  "You can treat friction as a test of willpower."
+  "You steamroll other people's hesitation and call it momentum.",
+  "You say yes to more work than you can carry, then grind through it alone.",
+  "You treat asking for help as weakness.",
+  "You close conversations too early because you've already decided.",
+  "You keep your real plans private until they're finished, so nobody can shape them."
  ],
  "past": "Earlier on, you may have learned that effort was the way to be taken seriously: work harder, sort it out yourself. That built real capability, and perhaps a habit of carrying more than your share without saying so.",
  "present": "Right now, notice the moments when you say something clear and then move straight on. A real pause after you speak lets the other person's answer change your plan, not just confirm it.",
@@ -30,5 +31,13 @@
   "After you make a request, wait, and count to five before adding anything.",
   "Before saying yes to a new task, write down what it will replace.",
   "Share one piece of work before it feels ready."
- ]
+ ],
+ "sabotage": {
+  "trigger": "A task is stuck, or someone is moving more slowly than you'd like.",
+  "pattern": "You take over and just do it yourself, quickly and without much discussion.",
+  "cost": "You end up carrying the load alone, exhausted, while others feel sidelined and stop trying.",
+  "payoff": "Doing it yourself feels faster and safer than waiting, explaining or depending on anyone.",
+  "warning": "You hear yourself saying 'I'll just do it'. Pause and ask who else should own part of this."
+ },
+ "others": "Others see you as capable and decisive, and sometimes as hard to keep up with. Quieter people may feel that by the time they've formed a view, you've already acted. Some won't offer help anymore, because they've learned you'll take over anyway."
 }

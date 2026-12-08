@@ -54,6 +54,78 @@ const CONDITION_PLAIN = {
   combust:'can be drowned out by a louder agenda; it needs deliberate space', friendly:'has a supportive setting', enemy:'has to negotiate with competing priorities'
 };
 
+
+/* ---------- honest balance: how easily each life area works, and how each period leans ----------
+ * Simplified classical rules, kept deliberately transparent. They describe emphasis, never events.
+ */
+const BENEFIC = { Jupiter: 1, Venus: 1, Mercury: 0.5, Moon: 0.5 };
+const MALEFIC = { Saturn: 1, Mars: 1, Rahu: 1, Ketu: 1, Sun: 0.5 };
+const UPACHAYA = [3, 6, 10, 11];          // areas where testing influences tend to help over time
+const DUSTHANA = [6, 8, 12];
+const STRONG_PLACE = [1, 4, 5, 7, 9, 10];
+const FRIENDS = { Sun:{ f:['Moon','Mars','Jupiter'], e:['Venus','Saturn'] }, Moon:{ f:['Sun','Mercury'], e:[] },
+  Mars:{ f:['Sun','Moon','Jupiter'], e:['Mercury'] }, Mercury:{ f:['Sun','Venus'], e:['Moon'] },
+  Jupiter:{ f:['Sun','Moon','Mars'], e:['Mercury','Venus'] }, Venus:{ f:['Mercury','Saturn'], e:['Sun','Moon'] },
+  Saturn:{ f:['Mercury','Venus'], e:['Sun','Moon','Mars'] } };
+const asGraha = n => n === 'Rahu' ? 'Saturn' : n === 'Ketu' ? 'Mars' : n;   // Rahu acts like Saturn, Ketu like Mars
+const friendship = (a, b) => { a = asGraha(a); b = asGraha(b); if (a === b) return 1; return FRIENDS[a].f.includes(b) ? 1 : FRIENDS[a].e.includes(b) ? -1 : 0; };
+
+function houseEase(w, chart, h) {
+  const A = w.AntaraAstro;
+  const lord = chart.planets.find(p => p.name === A.rulers[(chart.ascSign + h - 1) % 12]);
+  const c = A.condition(chart, lord);
+  let score = 0; const plus = [], minus = [];
+  if (c.dignity === 'exalted') { score += 2; plus.push('the drive behind it is unusually strong'); }
+  else if (c.ownSign) { score += 1; plus.push('the drive behind it is at home and dependable'); }
+  else if (c.dignity === 'debilitated') { score -= 2; minus.push('the drive behind it is weak and has to be built deliberately'); }
+  else if (c.relationship === 'enemy') { score -= 0.5; minus.push('the drive behind it works in an unfriendly setting'); }
+  if (c.combustion) { score -= 1; minus.push('the drive behind it is drowned out by a louder agenda'); }
+  if (DUSTHANA.includes(lord.house) && !DUSTHANA.includes(h)) { score -= 1; minus.push(`its drive is pulled into a demanding area (${AREAS[lord.house].name.toLowerCase()})`); }
+  else if (STRONG_PLACE.includes(lord.house)) { score += 1; plus.push('its drive is well placed'); }
+  for (const p of chart.houses[h - 1].planets) {
+    if (BENEFIC[p.name]) { score += BENEFIC[p.name]; plus.push(`a supportive influence lives here (${QUALITIES[p.name].need})`); }
+    else if (MALEFIC[p.name]) {
+      if (UPACHAYA.includes(h)) { score += 0.5; plus.push(`a testing influence here builds strength over time (${QUALITIES[p.name].need})`); }
+      else { score -= MALEFIC[p.name]; minus.push(`a testing influence lives here (${QUALITIES[p.name].need})`); }
+    }
+  }
+  for (const p of chart.planets) {
+    if (p.house === h || !A.aspectsHouse(p, h)) continue;
+    if (p.name === 'Jupiter') { score += 1; plus.push('a generous, expanding influence reaches it'); }
+    else if (p.name === 'Venus') { score += 0.5; plus.push('a warm, easing influence reaches it'); }
+    else if (['Saturn', 'Mars'].includes(p.name) && !UPACHAYA.includes(h)) { score -= 1; minus.push(`a ${p.name === 'Saturn' ? 'heavy, delaying' : 'sharp, combative'} pressure reaches it`); }
+  }
+  score = Math.max(-4, Math.min(4, score));
+  return { score, level: score >= 1.5 ? 'flows more easily' : score <= -1 ? 'takes real effort' : 'mixed', plus, minus };
+}
+
+function periodTone(w, chart, majorName, minorName) {
+  const A = w.AntaraAstro;
+  const major = chart.planets.find(p => p.name === majorName), minor = chart.planets.find(p => p.name === minorName);
+  let score = 0; const why = [];
+  const f = friendship(minorName, majorName) + friendship(majorName, minorName);
+  if (f > 0) { score += f > 1 ? 1 : 0.5; why.push('the two influences cooperate'); }
+  if (f < 0) { score -= f < -1 ? 1.5 : 1; why.push('the two influences pull against each other'); }
+  const rel = (minor.signIndex - major.signIndex + 12) % 12 + 1;
+  if (DUSTHANA.includes(rel)) { score -= 1; why.push('they sit in an awkward relationship to each other'); }
+  else if ([1, 4, 5, 7, 9, 10].includes(rel)) { score += 1; why.push('they sit in a supportive relationship to each other'); }
+  const c = A.condition(chart, minor);
+  if (c.dignity === 'exalted' || c.ownSign) { score += 1; why.push('the focus influence is strong'); }
+  if (c.dignity === 'debilitated') { score -= 1; why.push('the focus influence is weak'); }
+  if (c.combustion) { score -= 0.5; why.push('the focus influence is overshadowed'); }
+  if (DUSTHANA.includes(minor.house)) { score -= 0.5; why.push(`the focus falls on a demanding area (${AREAS[minor.house].name.toLowerCase()})`); }
+  return { score, tone: score >= 1.5 ? 'supportive' : score <= -1 ? 'demanding' : 'mixed', why };
+}
+
+/* Minutes until the rising sign changes, earlier and later than the given birth instant. */
+function birthTimeSensitivity(w, utc, lat, lon, limit = 30) {
+  const A = w.AntaraAstro, base = A.calculate(utc, lat, lon).ascSign, find = dir => {
+    for (let m = 1; m <= limit; m++) { const s = A.calculate(new w.Date(utc.getTime() + dir * m * 60000), lat, lon).ascSign; if (s !== base) return { minutes: m, sign: SIGNS[s] }; }
+    return null;
+  };
+  return { earlier: find(-1), later: find(1) };
+}
+
 class InputError extends Error { constructor(code, message, extra = {}) { super(message); this.code = code; Object.assign(this, extra); } }
 
 function validate(input) {
@@ -197,5 +269,5 @@ async function makePdf(htmlPath, pdfPath) {
 const emit = obj => process.stdout.write(JSON.stringify(obj) + '\n');
 const fail = e => { emit({ ok: false, code: e.code || 'ERROR', message: e && e.message ? e.message : String(e), ...(e.options ? { options: e.options } : {}), ...(e.missing ? { missing: e.missing } : {}), ...(e.problems ? { problems: e.problems } : {}) }); process.exitCode = 1; };
 
-module.exports = { SKILL, ENGINE, SIGNS, ORD, AREAS, QUALITIES, CHAPTER_NAME, SIGN_STYLE, CONDITION_PLAIN, InputError, validate, loadEngine, toPrint, toMarkdown,
+module.exports = { houseEase, periodTone, birthTimeSensitivity, friendship, SKILL, ENGINE, SIGNS, ORD, AREAS, QUALITIES, CHAPTER_NAME, SIGN_STYLE, CONDITION_PLAIN, InputError, validate, loadEngine, toPrint, toMarkdown,
   nakshatraOf, dm, time12, planetRows, houseFacts, fontCss, makePdf, emit, fail };

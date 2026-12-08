@@ -17,10 +17,10 @@
   "You know when something has become empty."
  ],
  "challenges": [
-  "You may postpone satisfaction until everything feels certain.",
-  "You can step away before explaining what changed.",
-  "Enjoyment may become another performance.",
-  "You can feel obliged to keep commitments that drain you."
+  "You hold back from groups until you're sure you're welcome.",
+  "You drop out of circles without explaining why.",
+  "You postpone enjoying success until everything is secure.",
+  "You keep commitments to groups that drain you out of duty."
  ],
  "past": "You may have learned to approach groups and goals carefully, waiting until it felt safe before fully joining in. That made you a dependable friend, and perhaps someone who sometimes stayed on the edge.",
  "present": "Picture a seed exchange where someone offers you an unfamiliar variety. Notice whether your first question is 'Would I enjoy growing this?' or 'How impressive will the harvest be?'",
@@ -30,5 +30,13 @@
   "Choose one shared interest group and commit to a modest, regular rhythm.",
   "Enjoy one recent gain properly before setting the next goal.",
   "When you need to step back from a group, say why."
- ]
+ ],
+ "sabotage": {
+  "trigger": "A new group, opportunity or goal opens up.",
+  "pattern": "You watch from the edge and wait for certainty before committing, or commit heavily and then quietly disappear.",
+  "cost": "Friendships stay shallower than you want, and you miss the joy of what you've already achieved.",
+  "payoff": "Staying at the edge means you can't be rejected, and leaving quietly avoids awkward conversations.",
+  "warning": "You feel the urge to quietly stop replying. Send one honest message instead."
+ },
+ "others": "Friends see you as loyal and warm when you're in. They may be confused or hurt when you go quiet without explanation, and unsure whether they did something wrong."
 }

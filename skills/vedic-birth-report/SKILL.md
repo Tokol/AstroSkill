@@ -1,6 +1,6 @@
 ---
 name: vedic-birth-report
-description: Generate a printed Vedic (Jyotish) birth reading as HTML and PDF from a person's name, date, time and place of birth, written in plain, warm, session-style language with no astrology jargon. It covers twelve life areas, the current life chapter (Vimshottari dasha), and Sade Sati / Dhaiya when relevant, with a birth chart and a technical appendix. Use when someone asks for a kundali, janma kundali, birth chart report, Vedic astrology reading, horoscope report, dasha, or Sade Sati check from birth details.
+description: Generate a printed Vedic (Jyotish) birth reading as HTML and PDF from a person's name, date, time and place of birth, written in plain, honest, session-style language with no astrology jargon, including self-sabotage patterns and blind spots. It covers twelve life areas, the current life chapter (Vimshottari dasha), and Sade Sati / Dhaiya when relevant, with a birth chart and a technical appendix. Use when someone asks for a kundali, janma kundali, birth chart report, Vedic astrology reading, horoscope report, dasha, or Sade Sati check from birth details.
 ---
 
 # Vedic Birth Report
@@ -72,7 +72,9 @@ node <skill>/scripts/prepare.cjs --input birth.json --work ./work
 Read `references/writing-guide.md` first, then `work/brief/key.md`. Then go through `work/brief/TODO.md` **one file at a time**:
 
 1. Read `work/brief/house-01.md`, then write `work/reading/house-01.json`.
-2. Repeat for houses 2–12, then `life-chapters`, then `saturn` (only if listed), then `overview` last.
+2. Repeat for houses 2–12, then `life-chapters`, then `saturn` (only if listed), then read `work/brief/overview.md` and write `overview` last.
+
+The tone is **honest and direct**, not flattering. Each house brief says how hard that area is; match your honesty to it. Every area needs a self-sabotage loop and "what others may experience". Never use labels ("toxic", "narcissist"), diagnoses or catastrophic predictions. The renderer refuses them.
 
 The notes in `work/brief/` contain astrology terms. They are your **source of meaning, not your wording**. Translate them into everyday life language, give reasons, and don't invent anything that isn't in the brief.
 
@@ -98,10 +100,12 @@ Don't paste the whole reading into the chat.
 ## What's in the report
 
 1. **Cover:** name, birth details, birth chart, four key themes.
-2. **At a glance:** who this person is in a nutshell, 4–6 themes, and the twelve life areas with one line each.
-3. **Twelve life areas:** for each one, a headline, the core pattern, *why this shows up for you*, where it helps and where it costs, looking back / right now / going forward, things to try, and a question to sit with.
-4. **Life chapters (Vimshottari dasha):** a life timeline with plain chapter names (Direction, Feeling, Action, Learning, Growth, Connection, Building, Exploring, Letting go), the current chapter and focus, what it supports, what to watch and what helps, and the next shift.
-5. **Sade Sati / Dhaiya (conditional):** included **only if active now or starting within the next 3 years**. Otherwise it is left out entirely.
-6. **Appendix for astrologers:** chart, planet table, house table and dasha dates, so the technical detail is still available.
+2. **At a glance:** who this person is, 4–6 themes, **three self-sabotage patterns**, **blind spots**, a **life-balance chart** (where life flows and where it takes effort), and the twelve life areas in one line each. A **birth-time warning** appears if the rising sign changes within 15 minutes of the given time.
+3. **Twelve life areas:** each marked *flows more easily*, *mixed* or *takes real effort*. Each has a headline, the core pattern, *why this shows up for you*, where it helps and where it costs, **how you get in your own way** (trigger → habit → cost → payoff → warning sign), **what others may experience**, looking back / right now / going forward, things to try, and a question.
+4. **Life chapters (Vimshottari dasha):** a life timeline with personal chapter names, what the current chapter tests and how you could make it harder, **the next three years** focus by focus (each marked supportive, mixed or demanding), and **every chapter so far**, explained.
+5. **Sade Sati / Dhaiya (conditional):** included **only if active now or starting within the next 3 years**, with what it tests and how you could make it harder.
+6. **Appendix for astrologers:** chart, planet table, house table and dasha dates.
+
+The difficulty levels and period leanings use simple, transparent classical rules (`scripts/lib.cjs`: `houseEase`, `periodTone`). They describe emphasis, never events.
 
 Settings: sidereal zodiac, Lahiri ayanamsa (an approximation; see `tests/`), whole-sign houses, mean Rahu. Dates in the report are UTC.

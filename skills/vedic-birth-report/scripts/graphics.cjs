@@ -92,4 +92,32 @@ function saturnBand(period, nowMs, phaseColors, { width = 720 } = {}) {
     `<text x="${x0}" y="94" font-size="9.5" fill="#5d6573">${day(start)}</text><text x="${x1}" y="94" text-anchor="end" font-size="9.5" fill="#5d6573">${day(end)}</text></svg>`;
 }
 
-module.exports = { northChart, barGroup, dashaTimeline, antardashaBar, saturnBand, ABBR, PLANET_COLOR, esc, dm, day };
+
+const TONE_COLOR = { supportive: '#6b8f71', mixed: '#c9a85a', demanding: '#9a4a3c' };
+
+/* Diverging bars: left = takes effort, right = flows more easily. Scores range -4..+4. */
+function easeChart(rows, { width = 720 } = {}) {
+  const rowH = 22, labelW = 170, top = 26, mid = labelW + (width - labelW - 20) / 2, half = (width - labelW - 20) / 2, h = top + rows.length * rowH + 8;
+  return `<svg class="ease-svg" viewBox="0 0 ${width} ${h}" width="100%" role="img" aria-label="Where life flows and where it takes effort" font-family="Inter, system-ui, sans-serif">` +
+    `<text x="${mid - 8}" y="14" text-anchor="end" font-size="10" fill="${TONE_COLOR.demanding}" font-weight="600">← TAKES EFFORT</text>` +
+    `<text x="${mid + 8}" y="14" font-size="10" fill="${TONE_COLOR.supportive}" font-weight="600">FLOWS MORE EASILY →</text>` +
+    rows.map((r, i) => { const y = top + i * rowH, w = Math.max(2, Math.abs(r.score) / 4 * half), x = r.score >= 0 ? mid : mid - w;
+      const color = r.score >= 1.5 ? TONE_COLOR.supportive : r.score <= -1 ? TONE_COLOR.demanding : TONE_COLOR.mixed;
+      return `<text x="0" y="${y + 14}" font-size="11.5" fill="#2b3444">${esc(r.label)}</text>` +
+        `<rect x="${labelW}" y="${y + 4}" width="${width - labelW - 20}" height="14" fill="#f4f0e6"/>` +
+        `<rect x="${x}" y="${y + 4}" width="${w}" height="14" fill="${color}"/>`; }).join('') +
+    `<line x1="${mid}" x2="${mid}" y1="${top - 2}" y2="${h - 6}" stroke="#2b3444" stroke-width="1"/></svg>`;
+}
+
+/* Upcoming focus periods coloured by how they lean. */
+function aheadBar(periods, nowMs, { width = 720, label = n => n } = {}) {
+  const start = Math.min(nowMs, periods[0].start), end = periods.at(-1).end, x0 = 10, x1 = width - 10, X = t => x0 + ((Math.max(t, start) - start) / (end - start)) * (x1 - x0);
+  const bars = periods.map(p => { const a = X(p.start), w = X(p.end) - a, name = label(p.minor);
+    return `<rect x="${a}" y="26" width="${Math.max(1, w - 2)}" height="30" fill="${TONE_COLOR[p.tone]}"/>` +
+      (w > name.length * 6.2 + 8 ? `<text x="${a + w / 2}" y="45" text-anchor="middle" font-size="10.5" font-weight="600" fill="#fff">${esc(name)}</text>` : '') +
+      `<text x="${a + 1}" y="70" font-size="9" fill="#5d6573">${day(Math.max(p.start, start))}</text>`; }).join('');
+  const now = `<line x1="${X(nowMs)}" x2="${X(nowMs)}" y1="16" y2="60" stroke="#1f2733" stroke-width="2"/><text x="${X(nowMs)}" y="11" text-anchor="middle" font-size="10" font-weight="600" fill="#1f2733">Today</text>`;
+  return `<svg class="timeline-svg" viewBox="0 0 ${width} 80" width="100%" role="img" aria-label="The next three years" font-family="Inter, system-ui, sans-serif">${bars}${now}<text x="${x1}" y="70" text-anchor="end" font-size="9" fill="#5d6573">${day(end)}</text></svg>`;
+}
+
+module.exports = { easeChart, aheadBar, TONE_COLOR, northChart, barGroup, dashaTimeline, antardashaBar, saturnBand, ABBR, PLANET_COLOR, esc, dm, day };

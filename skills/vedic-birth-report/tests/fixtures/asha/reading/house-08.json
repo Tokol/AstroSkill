@@ -17,10 +17,10 @@
   "You're willing to revise an old explanation."
  ],
  "challenges": [
-  "You may fill missing information with a frightening conclusion.",
-  "You can treat every incomplete message as a hidden meaning.",
-  "You may rush a fix before knowing what it's for.",
-  "Trust can feel all-or-nothing."
+  "You jump to worst-case conclusions when information is missing.",
+  "You over-analyse messages and read hidden meanings into them.",
+  "You rush to fix a crisis before understanding it.",
+  "Trust can flip to all-or-nothing after one disappointment."
  ],
  "past": "Earlier experiences of change, or of trust being tested, may have taught you to stay alert and in control. It made you resourceful, and perhaps a little braced for what might go wrong.",
  "present": "Picture a method you usually rely on that no longer fits the information in front of you. Notice the urge to fix it immediately, and the urge to analyse it endlessly. There's a third option: one small step you can watch.",
@@ -30,5 +30,13 @@
   "When something is uncertain, write three lists: what I know, what needs checking, and what can wait.",
   "Take one small action whose result you can observe, then decide the next.",
   "In shared money or trust matters, ask directly instead of guessing."
- ]
+ ],
+ "sabotage": {
+  "trigger": "Something changes unexpectedly, or someone's message is ambiguous.",
+  "pattern": "You either act immediately to regain control or replay it in your head, building a worrying story.",
+  "cost": "You spend energy on problems that never happen, and people feel suspected when they haven't done anything.",
+  "payoff": "Expecting the worst feels like protection: you can't be caught off guard.",
+  "warning": "You're rereading a message for the third time. Ask the person directly instead."
+ },
+ "others": "People rely on you in a crisis. In calmer times, close ones may feel you don't fully trust them, because you check, question or prepare for problems they don't see coming."
 }

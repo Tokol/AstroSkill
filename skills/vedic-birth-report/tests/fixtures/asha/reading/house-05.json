@@ -17,10 +17,11 @@
   "You're willing to try forms of expression others wouldn't."
  ],
  "challenges": [
-  "You may demand a finished standard before allowing yourself to try.",
-  "You can drop a promising attempt because today feels different from yesterday.",
-  "A shinier idea can replace a good one too early.",
-  "Fun can become another task to perform well."
+  "You quit things that don't impress you quickly enough.",
+  "You judge your hobbies like a harsh critic.",
+  "You chase the next exciting idea and leave good ones half-built.",
+  "Your enjoyment depends heavily on your mood, so plans keep changing.",
+  "You can bring the same intensity to romance, and expect too much too soon."
  ],
  "past": "Somewhere along the way, enjoyment may have needed a justification: it had to be productive, impressive or earned. That gave you discipline, and perhaps made pure play feel slightly guilty.",
  "present": "Think of a game whose worthwhile hour doesn't depend on keeping score. This week, notice whether you let yourself enjoy something without measuring how well you're doing it.",
@@ -30,5 +31,13 @@
   "Schedule one hour a week for an interest with no goal and no audience.",
   "When you want to quit something, wait a week before deciding.",
   "Let one creative project stay deliberately unfinished."
- ]
+ ],
+ "sabotage": {
+  "trigger": "Something you started stops feeling exciting, or doesn't look good enough yet.",
+  "pattern": "You either push harder with harsh standards or drop it for something new.",
+  "cost": "You collect beginnings instead of finished things, and rarely enjoy what you make.",
+  "payoff": "As long as nothing is finished, nothing can be judged as not good enough.",
+  "warning": "You think 'what's the point?' about something you loved a month ago. Give it one more week before deciding."
+ },
+ "others": "People see your enthusiasm and talent. Those who joined your projects or plans may feel dropped when your interest moves on, and partners may struggle to keep up with your changing moods about what's fun."
 }
